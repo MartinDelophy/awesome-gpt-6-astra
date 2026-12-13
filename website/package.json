@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prepare-sites-build.mjs",
+    "build:pages": "vite build --mode pages --base ./ && node scripts/prepare-pages.mjs && node --test tests/pages.test.mjs",
     "preview": "vite preview",
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "test": "node --test tests/catalog.test.js tests/catalog-client.test.js tests/previews.test.js"

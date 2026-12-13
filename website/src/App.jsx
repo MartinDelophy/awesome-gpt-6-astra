@@ -4,7 +4,10 @@ import { previewPath } from '../shared/preview-version.js';
 import { ArrowUpRight, ArrowClockwise, Asterisk, SquaresFour, Browsers, AppWindow, Wrench, GameController, Cube, DotsThree, Info, GithubLogo, PaperPlaneTilt, MagnifyingGlass, X, List, CheckCircle, WarningCircle, CaretDown, ArrowRight, ImageBroken, Code } from '@phosphor-icons/react';
 
 const REPO = 'https://github.com/MartinDelophy/awesome-gpt-6-astra';
-const STORAGE = 'astra-catalog-v1';
+const PAGES = import.meta.env.MODE === 'pages';
+const BASE = import.meta.env.BASE_URL;
+const CATALOG = PAGES ? BASE + 'data/catalog.json' : '/api/catalog';
+const STORAGE = PAGES ? 'astra-catalog-pages-v1:' + location.pathname : 'astra-catalog-v1';
 const categories = [
   ['all', SquaresFour, '全部作品', 'All works'], ['website', Browsers, '网站', 'Websites'],
   ['app', AppWindow, '应用', 'Apps'], ['tool', Wrench, '工具', 'Tools'],
@@ -22,9 +25,9 @@ const copy = {
     loadMore:'加载更多作品', footer:'社区创作，开放探索。', repository:'查看开源目录',
     update:'目录每 5 分钟自动检查更新', syncError:'暂时无法获取新目录，已保留最近可用的作品。',
     aboutTitle:'关于这个作品集', aboutBody:'Astra 是一份由社区维护的作品集，收录用 GPT-6 Astra 构建的游戏、网站、应用、工具与交互实验。',
-    sourceTitle:'来自开源，保持更新', sourceBody:'作品直接同步自上游开源仓库。上游新增、修改或移除作品后，网站会在后续自动检查中更新；无需手动编辑官网或重新部署。',
+    sourceTitle:'来自开源，保持更新', sourceBody:PAGES ? 'GitHub Pages 在仓库目录更新后自动发布新版。页面每 5 分钟检查一次新目录。' : '作品直接同步自上游开源仓库。上游新增、修改或移除作品后，网站会在后续自动检查中更新；无需手动编辑官网或重新部署。',
     note:'社区项目，与 OpenAI 无隶属关系。模型参与情况以原作者说明为准，作品的权利与许可归原作者。',
-    author:'创作者', category:'分类', close:'关闭', openMenu:'打开导航', lastChecked:'上次成功检查', justNow:'刚刚',
+    author:'创作者', category:'分类', close:'关闭', openMenu:'打开导航', lastChecked:PAGES ? '目录生成时间' : '上次成功检查', justNow:'刚刚',
     minutes:n=>`${n} 分钟前`, noData:'暂时无法获取作品目录', noDataHint:'请稍后重试，也可以直接查看上游开源目录。',
     outOf:(n,total)=>`显示 ${n} / ${total} 件作品`,
   },
@@ -38,9 +41,9 @@ const copy = {
     loadMore:'Load more works', footer:'Community made. Open to explore.', repository:'View the open-source directory',
     update:'Automatically checks for updates every 5 minutes', syncError:'New updates are temporarily unavailable. Your last available collection is still here.',
     aboutTitle:'About this collection', aboutBody:'Astra is a community-curated collection of games, websites, apps, tools, and interactive experiments built with GPT-6 Astra.',
-    sourceTitle:'Open source. Always evolving.', sourceBody:'Works are read directly from the upstream repository. Additions, edits, and removals appear on subsequent automatic checks, without manual website updates or redeployments.',
+    sourceTitle:'Open source. Always evolving.', sourceBody:PAGES ? 'GitHub Pages publishes a new catalog when the repository changes. This page checks for updates every five minutes.' : 'Works are read directly from the upstream repository. Additions, edits, and removals appear on subsequent automatic checks, without manual website updates or redeployments.',
     note:'A community project, not affiliated with OpenAI. Model involvement is based on creator disclosures. Each work retains its original ownership and license.',
-    author:'Creator', category:'Category', close:'Close', openMenu:'Open navigation', lastChecked:'Last successful check', justNow:'just now',
+    author:'Creator', category:'Category', close:'Close', openMenu:'Open navigation', lastChecked:PAGES ? 'Catalog built' : 'Last successful check', justNow:'just now',
     minutes:n=>`${n} min ago`, noData:'The collection is temporarily unavailable', noDataHint:'Please try again shortly, or browse the upstream repository.',
     outOf:(n,total)=>`Showing ${n} of ${total} works`,
   },
@@ -57,7 +60,7 @@ function useCatalog() {
     const controller=new AbortController();flight.current=controller;lastAttempt.current=Date.now();
     if(mounted.current)setLoading(true);
     try{
-      const data=await fetchCatalogJson('/api/catalog',{signal:controller.signal});
+      const data=await fetchCatalogJson(CATALOG,{signal:controller.signal});
       if(!validCatalog(data)||data.source.status==='unavailable')throw new Error('invalid-catalog');
       if(mounted.current){
         setCatalog(current=>data.source.stale&&current?.source?.lastSuccessfulAt>data.source.lastSuccessfulAt?{...current,source:{...current.source,stale:true}}:data);
@@ -68,7 +71,7 @@ function useCatalog() {
       if(mounted.current){
         setError(true);setCatalog(c=>c?{...c,source:{...c.source,stale:true}}:c);
         try{
-          const fallback=await fetchCatalogJson('/data/catalog-fallback.json',{timeoutMs:5000});
+          const fallback=await fetchCatalogJson(BASE + 'data/catalog-fallback.json',{timeoutMs:5000});
           if(mounted.current&&validCatalog(fallback))setCatalog(c=>c||{...fallback,source:{...fallback.source,stale:true,status:'fallback'}});
         }catch{}
       }
@@ -87,13 +90,14 @@ function External({href,children,...props}) {const safe=safeUrl(href);return saf
 
 function WorkCard({work,index,language,onDetails,refreshToken}) {
   const t=copy[language];const [failedSrc,setFailedSrc]=useState(null),[loadedSrc,setLoadedSrc]=useState(null);
-  const previewSrc=previewPath(work),failed=failedSrc===previewSrc,loaded=loadedSrc===previewSrc;
+  const previewSrc=PAGES ? work.imageUrl : previewPath(work);
+  const failed=!previewSrc || failedSrc===previewSrc,loaded=Boolean(previewSrc) && loadedSrc===previewSrc;
   const cat=categories.find(c=>c[0]===work.category)||categories.at(-1),KindIcon=cat[1];
   const target=safeUrl(work.demoUrl)||safeUrl(work.sourceUrl)||safeUrl(work.repoUrl)||REPO;
   useEffect(()=>{setFailedSrc(null);},[refreshToken]);
   return <article className="work-card">
     <a href={target} target="_blank" rel="noopener noreferrer" className={`work-preview ${loaded?'loaded':''} ${failed?'image-failed':''}`} aria-label={`${work.name} — ${work.demoUrl?t.experience:t.view}`}>
-      {!failed&&<img key={previewSrc} src={previewSrc} alt={`${work.name} ${language==='zh'?'作品预览':'preview'}`} loading={index<2?'eager':'lazy'} decoding="async" onLoad={()=>setLoadedSrc(previewSrc)} onError={()=>setFailedSrc(previewSrc)}/>}
+      {!failed&&<img key={previewSrc} src={previewSrc} referrerPolicy="no-referrer" alt={`${work.name} ${language==='zh'?'作品预览':'preview'}`} loading={index<2?'eager':'lazy'} decoding="async" onLoad={()=>setLoadedSrc(previewSrc)} onError={()=>setFailedSrc(previewSrc)}/>}
       {!loaded&&!failed&&<span className="preview-loading"><KindIcon size={28} weight="light"/><span>{work.name}</span></span>}
       {failed&&<span className="preview-empty"><KindIcon size={38} weight="light"/><strong>{work.name}</strong><small><ImageBroken size={14}/>{t.noPreview}</small></span>}
       <span className="preview-visit"><ArrowUpRight size={21}/></span>
@@ -115,7 +119,8 @@ export function App() {
   const counts=useMemo(()=>works.reduce((c,w)=>{const key=categories.some(v=>v[0]===w.category)?w.category:'other';c[key]=(c[key]||0)+1;return c;},{all:works.length}),[works]);
   const filtered=useMemo(()=>{
     const needle=query.trim().toLocaleLowerCase();
-    return works.filter(w=>(category==='all'||(w.category||'other')===category)&&(!needle||[w.name,w.description,w.author?.name,w.sourceCategory,w.category].filter(Boolean).join(' ').toLocaleLowerCase().includes(needle)))
+    return works.filter(w=>(category==='all'||(w.category||'other')===category)&&(!needle||[w.name,w.description,w.author?.name,w.sourceCategory,w.category,w.zh?.name,w.zh?.description,w.zh?.sourceCategory].filter(Boolean).join(' ').toLocaleLowerCase().includes(needle)))
+      .map(w=>language==='zh' && w.zh ? {...w,...w.zh} : w)
       .sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,language==='zh'?'zh-CN':'en'):(a.sourceOrder??0)-(b.sourceOrder??0));
   },[works,category,query,sort,language]);
   useEffect(()=>setLimit(30),[category,query,sort]);
