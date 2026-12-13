@@ -1,89 +1,149 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildFlight, frameDepth, project, visibleDepth, canFocus } from '../src/flight.js';
+import {
+  orderCovers,
+  rowStride,
+  measureSheet,
+  visibleTiles,
+  tileMatrix,
+  speeds,
+  defaultSpeed,
+  parseSpeed,
+  stepFlight,
+} from '../src/flight.js';
 
-test('the flight includes only current works and is independent of catalog order', () => {
-  const club = { id: 'work-899d5c56921df426' };
-  const stroll = { id: 'work-cb563d0db550a8bb' };
-  const added = { id: 'work-new' },
-    existing = { id: 'work-other' };
-  const before = buildFlight([existing, stroll, club]);
-  assert.deepEqual(
-    before.map((f) => f.work),
-    [club, stroll, existing],
-  );
-  const after = buildFlight([existing, stroll, added]);
-  assert.deepEqual(
-    after.map((f) => f.work),
-    [stroll, added, existing],
-  );
-  assert.deepEqual(after, buildFlight([added, existing, stroll]));
-  assert.deepEqual(buildFlight([]), []);
+test('only supported saved speeds override the 2× default', () => {
+  assert.deepEqual(speeds, [1, 1.5, 2, 3]);
+  assert.equal(defaultSpeed, 2);
+  for (const speed of speeds) assert.equal(parseSpeed(String(speed)), speed);
+  for (const value of [null, '', '0', '-1', '2x', '2.5', 'Infinity']) {
+    assert.equal(parseSpeed(value), defaultSpeed);
+  }
 });
 
-test('fractional travel wraps in both directions across the last frame', () => {
-  assert.equal(frameDepth(0, 5.25, 185), 184.75);
-  assert.equal(frameDepth(180, -0.25, 185), 0.25);
-  assert.equal(frameDepth(1, 0, 16), 9);
+test('automatic travel scales with elapsed time and playback speed', () => {
+  for (const speed of [0, ...speeds]) {
+    for (const dt of [1 / 30, 1 / 120]) {
+      const step = stepFlight(0, dt, speed, false);
+      assert.ok(Math.abs(step.distance - 0.09 * speed * dt) < 1e-12);
+      assert.equal(step.remaining, 0);
+    }
+  }
 });
 
-test('a short fallback catalog moves both ways without disappearing', () => {
-  for (const count of [1, 4, 9]) {
-    assert.ok(frameDepth(0, -3, count) > frameDepth(0, 0, count));
-    assert.ok(frameDepth(0, 3, count) < frameDepth(0, 0, count));
-    for (let index = 0; index < count; index++) {
-      for (let position = -16; position <= 16; position += 0.25) {
-        const depth = frameDepth(index, position, count);
-        assert.ok(depth >= 9 && depth <= 15);
+test('paused flight eases through the full manual input in either direction', () => {
+  for (const input of [-3.25, 3.25]) {
+    let remaining = input;
+    let total = 0;
+    for (let i = 0; i < 600 && remaining !== 0; i++) {
+      const step = stepFlight(remaining, 1 / 60, 0, false);
+      assert.equal(Math.sign(step.distance), Math.sign(input));
+      assert.ok(Math.abs(step.remaining) < Math.abs(remaining));
+      if (i === 0) assert.notEqual(step.remaining, 0);
+      total += step.distance;
+      remaining = step.remaining;
+    }
+    assert.equal(remaining, 0);
+    assert.ok(Math.abs(total - input) < 1e-9);
+  }
+});
+
+test('manual travel takes priority even when moving against the fastest cruise', () => {
+  for (const delta of [-3, -0.008, 0.008, 3]) {
+    assert.deepEqual(stepFlight(delta, 1 / 60, 3, false), stepFlight(delta, 1 / 60, 0, false));
+  }
+});
+
+test('reduced motion applies manual input immediately and respects explicit playback', () => {
+  for (const speed of [0, 2]) {
+    const step = stepFlight(-3, 1 / 60, speed, true);
+    assert.equal(step.remaining, 0);
+    assert.equal(step.distance, -3);
+    assert.ok(Math.abs(stepFlight(0, 1 / 60, speed, true).distance - (0.09 * speed) / 60) < 1e-12);
+  }
+});
+
+const counts = [1, 4, 11, 132, 185, 186];
+const screens = [
+  [390, 844],
+  [1440, 900],
+  [3440, 1080],
+];
+
+test('opening placements survive a reshuffle and only include current works', () => {
+  const center = { id: 'work-cb563d0db550a8bb' };
+  const below = { id: 'work-40a06315c99ee523' };
+  const rest = Array.from({ length: 183 }, (_, i) => ({ id: 'work-' + i }));
+  const works = [...rest, center, below];
+  const ordered = orderCovers(works);
+  assert.equal(ordered[0], center);
+  assert.equal(ordered[rowStride(185)], below);
+  assert.deepEqual(orderCovers([...works].reverse()), ordered);
+  const changed = [...rest, center, { id: 'work-new' }, { id: 'work-other' }];
+  const updated = orderCovers(changed);
+  assert.equal(updated[0], center);
+  assert.equal(updated.length, changed.length);
+  assert.deepEqual(new Set(updated), new Set(changed));
+  assert.deepEqual(orderCovers([]), []);
+});
+
+test('each vertical tour reaches every work once, including short catalogs', () => {
+  const layout = measureSheet(1440, 900);
+  for (const count of counts) {
+    const stride = rowStride(count);
+    const size = count * Math.ceil((stride * 12) / count);
+    const seen = new Set();
+    for (let y = 0; y < count; y++) {
+      const tiles = visibleTiles(layout, { x: 0, y }, stride, size);
+      const center = tiles.find((tile) => tile.x === 0 && tile.y === 0);
+      assert.ok(center?.focusable);
+      seen.add(center.index % count);
+    }
+    assert.equal(seen.size, count);
+  }
+});
+
+test('wrapping in either direction preserves staggered positions and distinct buttons', () => {
+  for (const [width, height] of screens) {
+    const layout = measureSheet(width, height);
+    for (const count of counts) {
+      const stride = rowStride(count);
+      const size = count * Math.ceil((stride * 12) / count);
+      const at = (x, y) => visibleTiles(layout, { x: x - 0.375, y: y + 0.25 }, stride, size);
+      const tiles = at(0, 0);
+      assert.equal(new Set(tiles.map((t) => t.index)).size, tiles.length);
+      assert.ok(tiles.every((t) => t.index >= 0 && t.index < size));
+      assert.ok(tiles.some((t) => t.focusable));
+      assert.ok(tiles.some((t) => !t.focusable));
+      for (const { x, y, focusable } of tiles) {
+        assert.ok(Math.abs(x) <= width / 2 + layout.w && Math.abs(y) <= height / 2 + layout.h);
+        if (Math.abs(x) > width / 2 || Math.abs(y) > height / 2) assert.equal(focusable, false);
+      }
+      for (const direction of [-1, 1]) {
+        assert.deepEqual(at(2 * size * direction, 0), tiles);
+        assert.deepEqual(at(0, size * direction), tiles);
       }
     }
   }
 });
 
-test('cropped edge slivers and distant covers stay out of keyboard navigation', () => {
-  const frame = { x: 0, y: 0, ratio: 1 };
-  for (const [width, height] of [
-    [390, 683],
-    [1440, 850],
-  ]) {
-    const near = project(frame, 7, width, height, 0, 0);
-    assert.ok(canFocus(near, 7, width, height));
-    for (const patch of [
-      { x: width - 3 },
-      { x: -near.w + 3 },
-      { y: height - 3 },
-      { y: -near.h + 3 },
-      { opacity: 0.1 },
-    ]) {
-      assert.equal(canFocus({ ...near, ...patch }, 7, width, height), false);
-    }
-    assert.equal(canFocus(near, 30, width, height), false);
+test('CSS matrices center the opening cover and bend opposite edges symmetrically', () => {
+  for (const [width, height] of screens) {
+    const layout = measureSheet(width, height);
+    const { w, h, dx } = layout;
+    assert.ok(Math.abs(w / h - 0.75) < 1e-9);
+    const point = (x, u, v) => {
+      const m = tileMatrix(layout, x, 0);
+      assert.equal(m.length, 16);
+      assert.ok(m.every(Number.isFinite));
+      const d = m[3] * u + m[7] * v + m[15];
+      return [(m[0] * u + m[4] * v + m[12]) / d, (m[1] * u + m[5] * v + m[13]) / d];
+    };
+    const [cx, cy] = point(0, w / 2, h / 2);
+    assert.ok(Math.abs(cx - width / 2) < 1e-9 && Math.abs(cy - height / 2) < 1e-9);
+    const [left, top] = point(-dx, 0, 0);
+    const [right, bottom] = point(dx, w, h);
+    assert.ok(left < cx - dx - w / 2 && top < cy - h / 2);
+    assert.ok(Math.abs(left + right - width) < 1e-9 && Math.abs(top + bottom - height) < 1e-9);
   }
-});
-
-test('doubling depth halves size and distance from center on mobile and desktop', () => {
-  const frame = { x: 1, y: -1, ratio: 1.5 };
-  for (const [width, height] of [
-    [390, 844],
-    [1440, 900],
-  ]) {
-    const at = (depth) => project(frame, depth, width, height, 0.25, 0.5);
-    const near = at(8),
-      far = at(16);
-    assert.ok(Math.abs(near.w / near.h - frame.ratio) < 1e-9);
-    assert.equal(near.w, 2 * far.w);
-    assert.equal(near.h, 2 * far.h);
-    assert.ok(Math.abs(near.x + width / 2 - 2 * far.x) < 1e-9);
-    assert.ok(Math.abs(near.y + height / 2 - 2 * far.y) < 1e-9);
-  }
-});
-
-test('covers fade at both ends of the visible depth range', () => {
-  const [frame] = buildFlight([{ id: 'work-new' }]);
-  const opacity = (depth) => project(frame, depth, 1440, 900, 0, 0).opacity;
-  assert.equal(opacity(1.6), 0);
-  assert.ok(opacity(2) > 0 && opacity(2) < 1);
-  assert.equal(opacity(8), 1);
-  assert.ok(opacity(visibleDepth - 1) > 0 && opacity(visibleDepth - 1) < 1);
-  assert.equal(opacity(visibleDepth), 0);
 });

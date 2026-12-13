@@ -1,93 +1,156 @@
-// The opening shot is art-directed. These are placement hints for real covers,
-// never records: removed works disappear and every new work joins the flight.
-// Stable ID, center at rest (viewport fractions), aspect ratio, crop X and zoom.
+// Each hint is [stable work ID, column, row, horizontal crop %, zoom].
+// These are placements only. The catalog determines which works exist.
 const opening = [
-  ['899d5c56921df426', 0.49, 0.826, 1.51, 51, 1.2], // FLOP CLUB
-  ['cb563d0db550a8bb', 0.704, 0.302, 0.79, 50, 1.05], // 星夜漫步
-  ['5eabc52bad5e6332', 0.286, 0.226, 1.04, 71, 1.14],
-  ['40a06315c99ee523', 0.137, 0.594, 0.76, 51, 1.1],
-  ['c00d8a71a1131bc6', 0.897, 0.626, 1.32, 49, 1.25],
-  ['810d214dee6b54d7', 0.342, 0.67, 0.78, 52, 1.3],
-  ['5331280bf2c17bc0', 0.49, 0.165, 1, 52, 1.18],
-  ['f08d8d1363c5b51d', 0.717, 0.749, 1.35, 46, 1.2],
-  ['556cd54c798a76b8', 0.344, 0.417, 0.8, 77, 1.36],
-  ['3e3efefd88c9642a', 0.797, 0.48, 0.7, 51, 1.12],
-  ['a517c3d8c820fdc3', 0.186, 0.377, 1.5, 47, 1.13],
-  ['8e20270f91204ca2', 0.57, 0.326, 0.87, 8, 1.12],
-  ['73917f426305e14f', 0.27, 0.802, 1.05, 50, 1.13],
-  ['715843b35825242e', 0.606, 0.655, 0.82, 78, 1.2],
-  ['325c473f4fbf5c9d', 0.408, 0.292, 1.45, 50, 1.2],
-  ['bb67cc33bdc5ca0c', 0.68, 0.53, 0.71, 51, 1.08],
-  ['99aca9285927965b', 0.263, 0.528, 1.37, 51, 1.12],
-  ['408289e9a62f6e58', 0.465, 0.374, 0.83, 47, 1.14],
-  ['7254f5741294d9c5', 0.42, 0.596, 1, 50, 1.1],
-  ['eba8fe747d58b3de', 0.559, 0.748, 0.8, 16, 1.07],
-  ['e91e92b60e022c09', 0.636, 0.451, 1.38, 53, 1.14],
-  ['9d110bdfdc2a7a19', 0.389, 0.498, 0.82, 51, 1.06],
+  ['work-325c473f4fbf5c9d', -2, -2, 15, 1.48],
+  ['work-5331280bf2c17bc0', -1, -2, 29, 1.42],
+  ['work-3e3efefd88c9642a', 0, -2, 50, 1.25],
+  ['work-e91e92b60e022c09', 1, -2, 56, 1.2],
+  ['work-715843b35825242e', 2, -2, 91, 1.23],
+  ['work-73917f426305e14f', -2, -1, 51, 1.4],
+  ['work-f08d8d1363c5b51d', -1, -1, 44, 1.25],
+  ['work-a517c3d8c820fdc3', 0, -1, 51, 1.19],
+  ['work-810d214dee6b54d7', 1, -1, 56, 1.28],
+  ['work-8d3bc513b1d92814', 2, -1, 55, 1.23],
+  ['work-c00d8a71a1131bc6', -2, 0, 34, 1.24],
+  ['work-556cd54c798a76b8', -1, 0, 75, 1.42],
+  ['work-cb563d0db550a8bb', 0, 0, 50, 1.07],
+  ['work-5eabc52bad5e6332', 1, 0, 64, 1.22],
+  ['work-0ad6a230579a6f4f', 2, 0, 64, 1.22],
+  ['work-c22f3646c952cb2c', -2, 1, 50, 1.14],
+  ['work-bb67cc33bdc5ca0c', -1, 1, 50, 1.05],
+  ['work-40a06315c99ee523', 0, 1, 50, 1.34],
+  ['work-30c18b650d38b52c', 1, 1, 45, 1.2],
+  ['work-408289e9a62f6e58', 2, 1, 48, 1.37],
+  ['work-34ce9c1c38500685', -2, 2, 87, 1.22],
+  ['work-7254f5741294d9c5', -1, 2, 50, 1.22],
+  ['work-c62c6173ab580cde', 0, 2, 50, 1.23],
+  ['work-3fe2c50dccb0418b', 1, 2, 49, 1.29],
+  ['work-da20d690180a4e62', 2, 2, 39, 1.24],
+  ['work-899d5c56921df426', -3, 0, 48, 1.38],
+  ['work-e51f794e36b620b5', 3, 0, 29, 1.42],
+  ['work-70968b3cdaa7b2cd', -3, 1, 46, 1.14],
+  ['work-99aca9285927965b', 3, 1, 38, 1.52],
+  ['work-d6247e111b9d4b27', -3, -1, 54, 1.19],
+  ['work-650130a4457d137d', 3, -1, 52, 1.02],
 ];
 
-const positions = new Map(opening.map(([id, ...layout], index) => ['work-' + id, { layout, index }]));
-const turn = Math.PI * (3 - Math.sqrt(5));
-// Alternate wide, portrait and square crops for the gallery composition.
-// The full-size detail view always retains the original aspect ratio.
-const ratios = [1.5, 0.74, 1, 0.84, 1.32, 1, 0.72, 1.48, 0.91];
-export const visibleDepth = 64;
+export const speeds = [1, 1.5, 2, 3];
+export const defaultSpeed = 2;
 
-export function frameDepth(index, position, count) {
-  // On a short offline list, cycle the covers between near and far without
-  // ever sending the entire collection past the camera.
-  if (count < 10) return 12 + 3 * Math.sin(2 * Math.PI * (index / count - position / 16));
-  const span = Math.max(count, visibleDepth);
-  const depth = (index * span) / count - position + 5;
-  return ((depth % span) + span) % span;
+export function parseSpeed(value) {
+  const number = Number(value);
+  return speeds.includes(number) ? number : defaultSpeed;
 }
 
-export function buildFlight(works) {
-  const featured = [],
-    rest = [];
-  for (const work of works) {
-    if (positions.has(work.id)) featured.push(work);
-    else rest.push(work);
+// Distances are in rows and columns, time is in seconds. Manual travel takes priority
+// so autoplay never cancels a reverse wheel or drag gesture.
+export function stepFlight(remaining, dt, speed, reduced) {
+  if (!remaining) return { distance: 0.09 * speed * dt, remaining: 0 };
+  const tail = reduced ? 0 : remaining * Math.exp(-11 * dt);
+  if (Math.abs(tail) < 0.001) return { distance: remaining, remaining: 0 };
+  return { distance: remaining - tail, remaining: tail };
+}
+
+const crops = new Map(opening.map(([id, , , x, zoom]) => [id, { x, y: 50, zoom }]));
+export const cropFor = (work) => crops.get(work.id) ?? { x: 50, y: 50, zoom: 1.08 };
+export const wrap = (value, count) => ((value % count) + count) % count;
+
+// Make one full vertical sweep reach every work, even as the catalog grows.
+export function rowStride(count) {
+  let stride = 11;
+  while (count > 0) {
+    let a = count,
+      b = stride;
+    while (b) [a, b] = [b, a % b];
+    if (a === 1) break;
+    stride++;
   }
-  featured.sort((a, b) => positions.get(a.id).index - positions.get(b.id).index);
-  // Sort by stable ID so changing directory order doesn't reshuffle the gallery.
-  rest.sort((a, b) => a.id.localeCompare(b.id));
-  return [...featured, ...rest].map((work, i) => {
-    const pose = positions.get(work.id)?.layout;
-    if (pose) {
-      const [px, py, ratio, crop, zoom] = pose;
-      return { work, ratio, crop, zoom, x: (px - 0.5) * (i + 5), y: (py - 0.5) * (i + 5) };
+  return stride;
+}
+
+export function orderCovers(works) {
+  if (!works.length) return [];
+  const stride = rowStride(works.length);
+  const slots = new Array(works.length);
+  const pool = new Map(works.map((w) => [w.id, w]));
+  for (const [id, col, row] of opening) {
+    const i = wrap(row * stride + col, works.length);
+    if (!slots[i] && pool.has(id)) {
+      slots[i] = pool.get(id);
+      pool.delete(id);
     }
-    const theta = i * turn + 0.39 * Math.sin(i * 9);
-    const radius = 4.1 + 1.8 * Math.sin(i * 1.78);
-    return {
-      work,
-      ratio: ratios[i % ratios.length],
-      crop: 50,
-      zoom: 1.08,
-      x: Math.cos(theta) * radius,
-      y: Math.sin(theta) * radius,
-    };
-  });
+  }
+  const rest = [...pool.values()].sort((a, b) => a.id.localeCompare(b.id));
+  let next = 0;
+  return Array.from(slots, (work) => work ?? rest[next++]);
 }
 
-// Distances are measured in frames along the camera axis. The center and size
-// use the same perspective divide, so advancing through a plane feels continuous.
-export function project(frame, depth, width, height, panX, panY) {
-  const aspect = width / height;
-  const unit = Math.min(height, width * 1.04);
-  const size = (unit * 1.56) / depth;
-  const root = Math.sqrt(frame.ratio);
-  const x = width * (0.5 + ((frame.x + panX) * Math.min(1, 1.95 / aspect)) / depth);
-  const y = height * (0.5 + ((frame.y + panY) * Math.min(1, 0.76 + aspect * 0.32)) / depth);
-  const w = size * root,
-    h = size / root;
-  const opacity = Math.min(1, Math.max(0, (depth - 1.6) / 2.7), Math.max(0, (visibleDepth - depth) / 37));
-  return { x: x - w / 2, y: y - h / 2, w, h, opacity };
+export function measureSheet(width, height) {
+  width = Math.max(width, 1);
+  height = Math.max(height, 1);
+  const dx = Math.max(width / 7.4, height / 10, Math.min(height / 4.8, width / 2.85));
+  return { width, height, dx, dy: dx * 1.298, w: dx * 0.905, h: (dx * 0.905 * 4) / 3 };
 }
 
-export function canFocus(p, depth, width, height) {
-  const cx = p.x + p.w / 2,
-    cy = p.y + p.h / 2;
-  return depth < 20 && p.opacity > 0.65 && cx >= 0 && cx < width && cy >= 0 && cy < height;
+// Project a staggered sheet onto an inward curve. The center stays nearly
+// planar, while the sides stretch horizontally and bow out toward the viewer.
+function bend({ width, height }, x, y) {
+  const u = Math.min(1, (Math.abs(x) * 2) / width);
+  const v = Math.min(1.2, (Math.abs(y) * 2) / height);
+  return [
+    width / 2 + x * (1 + 0.45 * u * u - 0.051 * v * v),
+    height / 2 + y * (1 + 0.28 * u * u + 0.045 * v * v),
+  ];
+}
+
+// Homography of the four projected corners, in CSS column-major order.
+// A real transformed button preserves browser hit-testing and normal images
+// (including external covers) without a cross-origin canvas requirement.
+export function tileMatrix(layout, x, y) {
+  const { w, h } = layout;
+  const [x0, y0] = bend(layout, x - w / 2, y - h / 2);
+  const [x1, y1] = bend(layout, x + w / 2, y - h / 2);
+  const [x2, y2] = bend(layout, x + w / 2, y + h / 2);
+  const [x3, y3] = bend(layout, x - w / 2, y + h / 2);
+  const sx = x0 - x1 + x2 - x3,
+    sy = y0 - y1 + y2 - y3;
+  const area = (x1 - x2) * (y3 - y2) - (x3 - x2) * (y1 - y2);
+  const g = (sx * (y3 - y2) - sy * (x3 - x2)) / area;
+  const k = (sy * (x1 - x2) - sx * (y1 - y2)) / area;
+  return [
+    (x1 - x0 + g * x1) / w,
+    (y1 - y0 + g * y1) / w,
+    0,
+    g / w,
+    (x3 - x0 + k * x3) / h,
+    (y3 - y0 + k * y3) / h,
+    0,
+    k / h,
+    0,
+    0,
+    1,
+    0,
+    x0,
+    y0,
+    0,
+    1,
+  ];
+}
+
+export function visibleTiles(layout, camera, stride, size) {
+  const { width, height, dx, dy, w, h } = layout;
+  const tiles = [];
+  const cols = (width * 0.46 + w / 2) / dx;
+  const rows = (height * 0.52 + h / 2) / dy;
+  for (let col = Math.ceil(camera.x - cols); col <= camera.x + cols; col++) {
+    const x = (col - camera.x) * dx;
+    const offset = camera.y + (col % 2 ? 0.5 : 0);
+    for (let row = Math.ceil(offset - rows); row <= offset + rows; row++) {
+      const y = (row - offset) * dy;
+      const [cx, cy] = bend(layout, x, y);
+      const focusable = cx >= 0 && cx < width && cy >= 0 && cy < height;
+      tiles.push({ index: wrap(col + row * stride, size), x, y, focusable });
+    }
+  }
+  return tiles;
 }

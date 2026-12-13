@@ -2,14 +2,18 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   ArrowClockwise,
-  Asterisk,
   CaretDown,
   MagnifyingGlass,
   X,
+  Globe,
+  SquaresFour,
+  ListBullets,
 } from '@phosphor-icons/react';
 import Gallery from './Gallery.jsx';
+import { parseSpeed } from './flight.js';
+import WorkViewer from './WorkViewer.jsx';
 import Cover from './Cover.jsx';
-import { useCatalog, safeUrl, preview, REPO, PAGES } from './catalog.js';
+import { useCatalog, safeUrl, REPO, PAGES } from './catalog.js';
 
 const genres = {
   all: ['全部', 'All'],
@@ -21,6 +25,22 @@ const genres = {
   other: ['其他', 'Other'],
 };
 const submitUrl = REPO + '/issues/new?template=submit-game.yml';
+const speedKey = 'astra-gallery-speed:' + location.pathname;
+const languageKey = 'astra-language:' + location.pathname;
+function saved(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function remember(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Storage can be unavailable in private windows. Keep the session choice.
+  }
+}
 const empty = [];
 const number = (work) => String(work.sourceOrder + 1).padStart(3, '0');
 
@@ -67,51 +87,6 @@ function Sheet({ close, zh, children, label }) {
   );
 }
 
-function WorkDetail({ work, zh, close }) {
-  const [broken, setBroken] = useState(false);
-  const src = preview(work);
-  const catalogLink = work.sourceUrl === REPO + '/blob/main/README.md';
-  return (
-    <Sheet close={close} zh={zh} label={work.name}>
-      {src && !broken && (
-        <a
-          className="detail-image"
-          href={safeUrl(work.demoUrl) || safeUrl(work.sourceUrl) || REPO}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src={src} alt={work.name} referrerPolicy="no-referrer" onError={() => setBroken(true)} />
-        </a>
-      )}
-      <div className="sheet-copy">
-        <div className="meta">
-          {number(work)} / {work.sourceCategory}
-        </div>
-        <h2>{work.name}</h2>
-        {work.author?.name && (
-          <p className="byline">
-            {zh ? '创作者' : 'by'}{' '}
-            {safeUrl(work.author.url) ? (
-              <External href={work.author.url}>{work.author.name}</External>
-            ) : (
-              work.author.name
-            )}
-          </p>
-        )}
-        <p>{work.description}</p>
-        <div className="detail-actions">
-          <External className="primary" href={work.demoUrl}>
-            {zh ? '开始体验' : 'Explore'} <ArrowUpRight />
-          </External>
-          <External href={work.sourceUrl || work.repoUrl}>
-            {catalogLink ? (zh ? '查看目录' : 'README') : zh ? '项目资料' : 'Resources'} <ArrowUpRight />
-          </External>
-        </div>
-      </div>
-    </Sheet>
-  );
-}
-
 function About({ zh, close, source, refresh, loading, total }) {
   return (
     <Sheet close={close} zh={zh} label={zh ? '关于项目' : 'About the project'}>
@@ -125,8 +100,8 @@ function About({ zh, close, source, refresh, loading, total }) {
         </p>
         <p>
           {zh
-            ? '在目录中可以按名称、作者或关键词搜索。按 ⌘ K 或 Ctrl K 直接搜索，按方向键穿梭，按空格暂停或继续。'
-            : 'Use the catalog to search by title, creator or keyword. Press ⌘ K or Ctrl K to search. Use the arrow keys to travel and Space to pause or resume.'}
+            ? '在左下角选择漫游速度，拖动底部刻度尺快速跳转。按空格暂停或继续，按方向键移动。打开作品后可用左右键翻看。按 ⌘ K 或 Ctrl K 搜索作品、作者或关键词。'
+            : 'Choose a speed or drag the scale at the bottom to jump through the gallery. Press Space to pause or resume. Use the arrow keys to move or flip through open works. Press ⌘ K or Ctrl K to search by title, creator or keyword.'}
         </p>
         <p>
           {zh
@@ -169,7 +144,6 @@ function Catalog({
   setSort,
   onSelect,
   searchRef,
-  locale,
 }) {
   const [limit, setLimit] = useState(30);
   useEffect(() => setLimit(30), [category, sort, query]);
@@ -228,7 +202,6 @@ function Catalog({
             </button>
           )}
         </div>
-        {locale}
       </div>
       <div className="filters">
         <nav aria-label={zh ? '作品分类' : 'Categories'}>
@@ -249,9 +222,9 @@ function Catalog({
         </label>
       </div>
       <div className="grid">
-        {results.slice(0, limit).map((work) => (
+        {results.slice(0, limit).map((work, index) => (
           <article key={work.id}>
-            <button className="tile" onClick={() => onSelect(work)} aria-label={work.name}>
+            <button className="tile" onClick={() => onSelect(index, results)} aria-label={work.name}>
               <span className="tile-picture">
                 <Cover work={work} />
               </span>
@@ -297,9 +270,14 @@ function Catalog({
   );
 }
 
+const startPosition = () => ({ x: 0.16, y: -0.16, resumeAt: performance.now() + 1400 });
+
 export function App() {
   const params = useMemo(() => new URLSearchParams(location.search), []);
-  const [zh, setZh] = useState(params.get('lang') !== 'en');
+  const [zh, setZh] = useState(() => {
+    const lang = params.get('lang') ?? saved(languageKey);
+    return lang === 'zh' || lang === 'zh-CN';
+  });
   const [list, setList] = useState(
     ['q', 'type', 'sort'].some((k) => params.has(k)) || params.get('view') === 'catalog',
   );
@@ -310,6 +288,12 @@ export function App() {
   const [sort, setSort] = useState(params.get('sort') === 'name' ? 'name' : 'source');
   const [panel, setPanel] = useState(null);
   const [restart, setRestart] = useState(0);
+  const [speed, setSpeed] = useState(() => parseSpeed(saved(speedKey)));
+  function onSpeed(value) {
+    const rate = parseSpeed(value);
+    setSpeed(rate);
+    remember(speedKey, String(rate));
+  }
   const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
@@ -322,7 +306,8 @@ export function App() {
   const { catalog, loading, error, refresh } = useCatalog();
   const wordmark = useRef(null);
   const searchRef = useRef(null),
-    travel = useRef(0);
+    travel = useRef(null);
+  if (!travel.current) travel.current = startPosition();
   const records = catalog?.works || empty;
   const works = useMemo(
     () =>
@@ -341,6 +326,10 @@ export function App() {
   function close() {
     setPanel(null);
   }
+  function openWork(initialIndex, sequence) {
+    // Freeze the browsing order while a dialog is open, even across a data refresh.
+    setPanel({ initialIndex, sequence });
+  }
   useEffect(() => {
     const qs = new URLSearchParams();
     if (list) {
@@ -349,11 +338,12 @@ export function App() {
       if (query) qs.set('q', query);
       if (sort === 'name') qs.set('sort', sort);
     }
-    if (!zh) qs.set('lang', 'en');
+    if (zh) qs.set('lang', 'zh');
+    else if (params.has('lang')) qs.set('lang', 'en');
     history.replaceState(null, '', location.pathname + (qs.size ? '?' + qs : ''));
     document.documentElement.lang = zh ? 'zh-CN' : 'en';
     document.title = zh ? 'Astra — GPT-6 Astra 社区作品集' : 'Astra — GPT-6 Astra Community Showcase';
-  }, [list, zh, category, query, sort]);
+  }, [list, zh, category, query, sort, params]);
   useEffect(() => {
     function keys(event) {
       if (panel) return;
@@ -371,57 +361,56 @@ export function App() {
     return () => document.removeEventListener('keydown', keys);
   }, [panel, list, query]);
 
-  const locale = (
-    <button
-      className="locale"
-      onClick={() => setZh((v) => !v)}
-      aria-label={zh ? 'Switch to English' : '切换中文'}
-    >
-      {zh ? 'EN' : '中文'}
-    </button>
-  );
   return (
     <main className={list ? 'list-mode' : 'gallery-mode'}>
       <header className="masthead">
+        <nav aria-label={zh ? '主导航' : 'Main navigation'}>
+          <button aria-current={!list ? 'page' : undefined} onClick={() => showList(false)}>
+            <SquaresFour weight="fill" aria-hidden="true" />
+            {zh ? '画廊' : 'Gallery'}
+          </button>
+          <button
+            aria-current={list ? 'page' : undefined}
+            onClick={() => showList(true)}
+            title={zh ? '目录与搜索' : 'Search works'}
+          >
+            <ListBullets weight="bold" aria-hidden="true" />
+            {zh ? '目录' : 'Catalog'}
+            {!!works.length && <sup>{works.length}</sup>}
+          </button>
+        </nav>
         <button
           className="wordmark"
           ref={wordmark}
-          aria-label="Astra"
+          aria-label="GPT-6 Astra"
           onClick={() => {
-            travel.current = 0;
+            travel.current = startPosition();
             setRestart((n) => n + 1);
             showList(false);
           }}
         >
-          Astra
-          <Asterisk weight="regular" aria-hidden="true" />
+          <img src={import.meta.env.BASE_URL + 'astra-wordmark.png'} alt="GPT-6 Astra" draggable="false" />
         </button>
-        <nav aria-label={zh ? '主导航' : 'Main navigation'}>
-          <button
-            aria-current={!list && panel !== 'about' ? 'page' : undefined}
-            onClick={() => showList(false)}
-            title={zh ? '漫游' : 'Gallery'}
-          >
-            /index
+        <div className="utilities">
+          <button onClick={() => setPanel('about')} aria-haspopup="dialog">
+            {zh ? '关于' : 'About'}
           </button>
-          <button
-            aria-current={list && panel !== 'about' ? 'page' : undefined}
-            onClick={() => showList(true)}
-            title={zh ? '目录与搜索' : 'Search works'}
-          >
-            /catalog
-          </button>
-          <button
-            aria-current={panel === 'about' ? 'page' : undefined}
-            onClick={() => setPanel('about')}
-            title={zh ? '关于' : 'About'}
-          >
-            /about
-          </button>
-          <External href={submitUrl} title={zh ? '投稿' : 'Submit'}>
-            /submit
+          <External href={submitUrl}>
+            {zh ? '投稿' : 'Submit'} <ArrowUpRight weight="bold" aria-hidden="true" />
           </External>
-        </nav>
+          <button
+            className="locale"
+            lang={zh ? 'en' : 'zh-CN'}
+            aria-label={zh ? 'Switch to English' : '切换中文'}
+            onClick={() => {
+              remember(languageKey, zh ? 'en' : 'zh');
+              setZh(!zh);
+            }}
+          >
+            <Globe aria-hidden="true" />
+            {zh ? 'EN' : '中文'}
+          </button>
+        </div>
       </header>
       {!works.length ? (
         <div className="fallback" role="status">
@@ -443,14 +432,14 @@ export function App() {
         </div>
       ) : list ? (
         <Catalog
-          {...{ zh, works, category, setCategory, query, setQuery, sort, setSort, searchRef, locale }}
-          onSelect={setPanel}
+          {...{ zh, works, category, setCategory, query, setQuery, sort, setSort, searchRef }}
+          onSelect={openWork}
         />
       ) : (
         <Gallery
           key={restart}
-          {...{ zh, works, travel, paused, setPaused, locale }}
-          onSelect={setPanel}
+          {...{ zh, works, travel, paused, setPaused, speed, onSpeed }}
+          onSelect={openWork}
           suspended={!!panel}
         />
       )}
@@ -462,7 +451,7 @@ export function App() {
       {panel === 'about' ? (
         <About {...{ zh, close, loading, refresh }} source={catalog?.source} total={works.length} />
       ) : (
-        panel && <WorkDetail work={panel} zh={zh} close={close} />
+        panel && <WorkViewer {...panel} zh={zh} close={close} />
       )}
     </main>
   );

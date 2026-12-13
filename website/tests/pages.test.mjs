@@ -9,6 +9,15 @@ const output = new URL('../dist/client/', import.meta.url);
 const read = path => readFileSync(new URL(path, output), 'utf8');
 const catalog = JSON.parse(read('data/catalog.json'));
 
+test('Pages starts in English and ships the masthead image in the project directory', async () => {
+  const html = read('index.html');
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<title>[^<]*GPT-6 Astra Community Showcase<\/title>/);
+  const image = await sharp(readFileSync(new URL('astra-wordmark.png', output))).metadata();
+  assert.equal(image.hasAlpha, true);
+  assert.ok(image.width >= 720 && image.width / image.height > 9);
+});
+
 test('Pages loads its built assets from the project directory, without server routes', () => {
   const assets = [...read('index.html').matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]);
   const entry = assets.find(path => path.endsWith('.js'));
