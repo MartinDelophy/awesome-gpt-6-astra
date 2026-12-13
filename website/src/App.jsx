@@ -338,12 +338,12 @@ export function App() {
       if (query) qs.set('q', query);
       if (sort === 'name') qs.set('sort', sort);
     }
-    if (zh) qs.set('lang', 'zh');
-    else if (params.has('lang')) qs.set('lang', 'en');
-    history.replaceState(null, '', location.pathname + (qs.size ? '?' + qs : ''));
+    // A shared link takes precedence over the recipient's saved language.
+    qs.set('lang', zh ? 'zh' : 'en');
+    history.replaceState(null, '', location.pathname + '?' + qs);
     document.documentElement.lang = zh ? 'zh-CN' : 'en';
     document.title = zh ? 'Astra — GPT-6 Astra 社区作品集' : 'Astra — GPT-6 Astra Community Showcase';
-  }, [list, zh, category, query, sort, params]);
+  }, [list, zh, category, query, sort]);
   useEffect(() => {
     function keys(event) {
       if (panel) return;

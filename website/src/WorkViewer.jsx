@@ -63,7 +63,9 @@ export default function WorkViewer({ sequence, initialIndex, zh, close }) {
   const author = work.author?.name;
   // On the small paper slip use one title, keeping both in the full caption.
   const names = work.name.split(' / ');
-  const shortName = names.length === 2 && /[\u3040-\u9fff]/.test(names[0]) ? names[zh ? 0 : 1] : work.name;
+  const cjk = /[\u3040-\u9fff]/;
+  const bilingual = names.length === 2 && cjk.test(names[0]) !== cjk.test(names[1]);
+  const shortName = bilingual ? names.find((name) => cjk.test(name) === zh) : work.name;
   const profile = safeUrl(work.author?.url);
   const demo = safeUrl(work.demoUrl);
   const source = safeUrl(work.sourceUrl) || safeUrl(work.repoUrl) || REPO;

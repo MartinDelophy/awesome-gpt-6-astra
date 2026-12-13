@@ -127,6 +127,19 @@ test('wrapping in either direction preserves staggered positions and distinct bu
   }
 });
 
+test('keyboard navigation excludes a tile whose center bends beyond the right edge', () => {
+  const layout = measureSheet(1440, 900);
+  const tiles = visibleTiles(layout, { x: 0, y: -0.5 }, rowStride(185), 185);
+  const tile = tiles.find((t) => t.index === 3);
+  assert.ok(tile.x < layout.width / 2);
+  const m = tileMatrix(layout, tile.x, tile.y);
+  const u = layout.w / 2,
+    v = layout.h / 2;
+  const projectedX = (m[0] * u + m[4] * v + m[12]) / (m[3] * u + m[7] * v + m[15]);
+  assert.ok(projectedX > layout.width);
+  assert.equal(tile.focusable, false);
+});
+
 test('CSS matrices center the opening cover and bend opposite edges symmetrically', () => {
   for (const [width, height] of screens) {
     const layout = measureSheet(width, height);

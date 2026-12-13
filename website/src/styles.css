@@ -134,8 +134,9 @@ body:has(dialog[open]), body:has(.gallery-mode) {overflow: hidden; overscroll-be
   .locale {padding-left:1em}
   .transport {gap:.6em}
   .tour-hints {gap:1em}
-  .ruler option:nth-child(even) {display:none}
-  .ruler option:nth-child(5n+1) {display:block}
+}
+@media(min-width:651px) and (max-width:960px) {
+  .ruler option:not(:nth-child(3n+1)) {display:none}
 }
 @media(max-width:760px) {
   .masthead nav button {padding: 0 .46em; gap:.24em}
