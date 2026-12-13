@@ -13,7 +13,7 @@ The showcase uses real Astra works in place of the reference photographs. Its fo
 ## Checks
 
 - The opening frame showed 59 loaded covers at both 1280 × 800 and 390 × 844. No horizontal document overflow appeared at any tested width.
-- Checked forward and reverse scrolling, dragging, hover titles, arrow keys, pause, return to the opening shot and the keyboard search shortcut. Clicking the wordmark while paused now resets the counter and composition. Tab navigation excludes offscreen frames and Escape returns focus to the opener.
+- Checked forward and reverse scrolling, dragging, hover titles, arrow keys, pause, return to the opening shot and the keyboard search shortcut. Clicking the wordmark while paused now resets the counter and composition. Tab navigation excludes offscreen frames and Escape closes a dialog and returns focus to its opener. Leaving an empty catalog search with Escape focuses the Astra wordmark.
 - Checked the two languages, experiment filter, About and author search. The existing `?q=summerness` link opened the matching entry in the catalog. Its dialog displayed the full image, author, description, demo and project links.
 - The build contained 185 entries. Tests cover both catalog variants, image hashes and sizes, relative asset paths, perspective, wrapping, fading and keyboard visibility.
 

@@ -32,11 +32,16 @@ async function cover(url) {
   const file = realpathSync(join(screenshots, path));
   if (!extension || !file.startsWith(screenshots + sep)) throw new Error(`Invalid cover: ${url}`);
   const bytes = readFileSync(file);
-  const thumbnail = await sharp(bytes)
-    .autoOrient()
-    .resize(540, 540, { fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 76 })
-    .toBuffer();
+  let thumbnail;
+  try {
+    thumbnail = await sharp(bytes)
+      .autoOrient()
+      .resize(540, 540, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 76 })
+      .toBuffer();
+  } catch (cause) {
+    throw new Error(`Cannot generate a thumbnail for ${url}`, { cause });
+  }
   return {
     imageUrl: publishImage(bytes, extension.toLowerCase()),
     thumbnailUrl: publishImage(thumbnail, 'webp'),

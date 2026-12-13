@@ -320,6 +320,7 @@ export function App() {
     return () => media.removeEventListener('change', stop);
   }, []);
   const { catalog, loading, error, refresh } = useCatalog();
+  const wordmark = useRef(null);
   const searchRef = useRef(null),
     travel = useRef(0);
   const records = catalog?.works || empty;
@@ -361,7 +362,10 @@ export function App() {
         showList(true);
         requestAnimationFrame(() => searchRef.current?.focus());
       }
-      if (event.key === 'Escape' && list && !query) showList(false);
+      if (event.key === 'Escape' && list && !query) {
+        showList(false);
+        wordmark.current?.focus({ preventScroll: true });
+      }
     }
     document.addEventListener('keydown', keys);
     return () => document.removeEventListener('keydown', keys);
@@ -381,6 +385,7 @@ export function App() {
       <header className="masthead">
         <button
           className="wordmark"
+          ref={wordmark}
           aria-label="Astra"
           onClick={() => {
             travel.current = 0;

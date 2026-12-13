@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play } from '@phosphor-icons/react';
-import { buildFlight, canFocus, mod, project, visibleDepth } from './flight.js';
+import { buildFlight, canFocus, frameDepth, project, visibleDepth } from './flight.js';
 import Cover from './Cover.jsx';
 
 const pad = (n) => String(n).padStart(3, '0');
@@ -34,7 +34,6 @@ export default function Gallery({ works, zh, onSelect, suspended, travel, paused
       drag = null,
       ignoreClick = false;
     let focused = false;
-    const smallSet = count < 10;
 
     function resize() {
       width = surface.clientWidth;
@@ -68,7 +67,7 @@ export default function Gallery({ works, zh, onSelect, suspended, travel, paused
       const step = reduced.matches ? remaining : remaining * ease;
       remaining -= step;
       if (Math.abs(remaining) < 0.001) remaining = 0;
-      const auto = !still && !smallSet && !drag && !focused && !hover && !document.hidden;
+      const auto = !still && !drag && !focused && !hover && !document.hidden;
       travel.current += step + (auto ? cruise * dt : 0);
       camera.x += (driftX - camera.x) * ease;
       camera.y += (driftY - camera.y) * ease;
@@ -76,7 +75,7 @@ export default function Gallery({ works, zh, onSelect, suspended, travel, paused
       // Reserve a few entering/leaving slots and wrap them out of view.
       for (let i = 0; i < count; i++) {
         const card = cards[i];
-        const depth = smallSet ? 7 + i : mod(i - pos + 5, count);
+        const depth = frameDepth(i, pos, count);
         if (depth < 1.6 || depth >= visibleDepth) {
           if (!card.hidden) card.hidden = true;
           continue;
@@ -116,7 +115,7 @@ export default function Gallery({ works, zh, onSelect, suspended, travel, paused
       if (!raf) raf = requestAnimationFrame(paint);
     }
     function advance(value) {
-      if (suspended || smallSet) return;
+      if (suspended) return;
       clearHover();
       if (surface.contains(document.activeElement)) surface.focus({ preventScroll: true });
       remaining = clamp(remaining + value, 45);
@@ -286,7 +285,9 @@ export default function Gallery({ works, zh, onSelect, suspended, travel, paused
         {!used && <span className="hint">{zh ? '滚动穿梭' : 'scroll to travel'}</span>}
       </div>
       <div className="readout" aria-hidden="true">
-        <div>gpt-6 astra — {works.length} games &amp; experiments</div>
+        <div>
+          gpt-6 astra — {works.length} {zh ? '件社区作品' : 'community works'}
+        </div>
         <div ref={meter}>frames passed 000 · 1.0×</div>
       </div>
     </div>

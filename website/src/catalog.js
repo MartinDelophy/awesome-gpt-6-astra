@@ -34,14 +34,18 @@ function savedCatalog() {
 
 export function useCatalog() {
   const [catalog, setCatalog] = useState(() => {
-      const saved = savedCatalog();
-      // Older Pages snapshots only have full-size images. Keep them for offline
-      // recovery without requesting dozens of originals on a returning visit.
-      if (PAGES && saved?.works.length && !('thumbnailUrl' in saved.works[0])) return null;
-      return saved;
-    }),
-    [loading, setLoading] = useState(true),
-    [error, setError] = useState(false);
+    const saved = savedCatalog();
+    // Older Pages snapshots only have full-size images. Keep them for offline
+    // recovery without requesting dozens of originals on a returning visit.
+    if (PAGES && saved?.works.length && !('thumbnailUrl' in saved.works[0])) return null;
+    return saved;
+  });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const currentCatalog = useRef(catalog);
+  useEffect(() => {
+    currentCatalog.current = catalog;
+  }, [catalog]);
   const flight = useRef(null),
     lastAttempt = useRef(0),
     mounted = useRef(true);
@@ -69,13 +73,16 @@ export function useCatalog() {
     } catch {
       if (mounted.current) {
         setError(true);
-        setCatalog((c) => (c ? { ...c, source: { ...c.source, stale: true } } : savedCatalog()));
+        const cached = currentCatalog.current || savedCatalog();
+        if (cached?.works.length) {
+          setCatalog({ ...cached, source: { ...cached.source, stale: true } });
+          return;
+        }
         try {
           const fallback = await fetchCatalogJson(BASE + 'data/catalog-fallback.json', { timeoutMs: 5000 });
-          if (mounted.current && validCatalog(fallback))
-            setCatalog(
-              (c) => c || { ...fallback, source: { ...fallback.source, stale: true, status: 'fallback' } },
-            );
+          if (mounted.current && validCatalog(fallback)) {
+            setCatalog({ ...fallback, source: { ...fallback.source, stale: true, status: 'fallback' } });
+          }
         } catch {}
       }
     } finally {

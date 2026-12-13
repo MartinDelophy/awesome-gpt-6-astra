@@ -13,13 +13,14 @@
 :root {
   --paper: #ebe9e5;
   --ink: #1c1a18;
-  --accent: #d94a30;
+  --accent: #d3422a;
   --muted: #686560;
   --line: #c9c6c0;
   --gutter: clamp(22px, 2.4vw, 68px);
   --edge: clamp(24px, 4.7vh, 72px);
   --ui: clamp(15px, 1.18vw, 22px);
-  font: 400 var(--ui)/1.4 Plex, 'SFMono-Regular', Consolas, 'PingFang SC', 'Microsoft Yahei', monospace;
+  /* Prefer installed CJK families so the gallery needs no remote font service. */
+  font: 400 var(--ui)/1.4 Plex, 'SFMono-Regular', Consolas, 'PingFang SC', 'Microsoft Yahei', 'Noto Sans CJK SC', 'Noto Sans SC', monospace;
   letter-spacing: -.04em;
   color: var(--ink);
   background: var(--paper);
@@ -34,7 +35,7 @@ button,select {cursor: pointer}
 a {text-decoration: none}
 svg {vertical-align: middle; flex-shrink: 0}
 :focus-visible {outline: 2px solid var(--accent); outline-offset: 4px}
-button:disabled {cursor: wait}
+button:disabled {cursor: wait; opacity: .55}
 [hidden] {display: none !important}
 ::selection {color: white; background: var(--accent)}
 body:has(dialog[open]), body:has(.gallery-mode) {overflow: hidden; overscroll-behavior: none}
@@ -105,7 +106,7 @@ body:has(dialog[open]), body:has(.gallery-mode) {overflow: hidden; overscroll-be
 .catalog-head {border-bottom: 1px solid var(--ink); padding-bottom: .75rem; gap: 1rem}
 .catalog-head .locale {margin-right: -.5rem}
 .search {display: flex; align-items: center; gap: .75rem; flex: 1; min-width: 0; font-size: 1.36rem}
-.search input {outline: none; min-width: 0; width: 100%; border-radius: 0; line-height: 1.55}
+.search input {min-width: 0; width: 100%; border-radius: 0; line-height: 1.55}
 .search input::placeholder {color: #76726c; opacity: 1}
 .search input::-webkit-search-cancel-button {display: none}
 .catalog-head:focus-within {border-bottom-color: var(--accent)}
@@ -152,10 +153,12 @@ body:has(dialog[open]), body:has(.gallery-mode) {overflow: hidden; overscroll-be
 .status {margin-top: 1.6em; border-top: 1px solid var(--line); padding-top: 1em; flex-wrap: wrap; gap: 1em}
 @media(hover:hover) {
   .transport:hover,.locale:hover,.dismiss:hover {background: var(--ink); color: white}
-  .tile:hover .tile-picture img {transform: scale(1.045)}
   .tile:hover .tile-label,.tile-foot a:hover,.detail-actions a:not(.primary):hover,
   .filters button:hover,.status button:hover,.byline a:hover {color: #b43820}
   .primary:hover {background: var(--ink)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .tile:hover .tile-picture img {transform: scale(1.045)}
 }
 @media(max-width:1100px) {
   .grid {grid-template-columns: repeat(3,minmax(0,1fr))}

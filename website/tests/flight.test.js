@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildFlight, mod, project, visibleDepth, canFocus } from '../src/flight.js';
+import { buildFlight, frameDepth, project, visibleDepth, canFocus } from '../src/flight.js';
 
 test('the flight includes only current works and is independent of catalog order', () => {
   const club = { id: 'work-899d5c56921df426' };
@@ -22,8 +22,22 @@ test('the flight includes only current works and is independent of catalog order
 });
 
 test('fractional travel wraps in both directions across the last frame', () => {
-  assert.equal(mod(-0.25, 185), 184.75);
-  assert.equal(mod(185.25, 185), 0.25);
+  assert.equal(frameDepth(0, 5.25, 185), 184.75);
+  assert.equal(frameDepth(180, -0.25, 185), 0.25);
+  assert.equal(frameDepth(1, 0, 16), 9);
+});
+
+test('a short fallback catalog moves both ways without disappearing', () => {
+  for (const count of [1, 4, 9]) {
+    assert.ok(frameDepth(0, -3, count) > frameDepth(0, 0, count));
+    assert.ok(frameDepth(0, 3, count) < frameDepth(0, 0, count));
+    for (let index = 0; index < count; index++) {
+      for (let position = -16; position <= 16; position += 0.25) {
+        const depth = frameDepth(index, position, count);
+        assert.ok(depth >= 9 && depth <= 15);
+      }
+    }
+  }
 });
 
 test('cropped edge slivers and distant covers stay out of keyboard navigation', () => {

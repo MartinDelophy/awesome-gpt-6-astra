@@ -28,9 +28,19 @@ const opening = [
 
 const positions = new Map(opening.map(([id, ...layout], index) => ['work-' + id, { layout, index }]));
 const turn = Math.PI * (3 - Math.sqrt(5));
+// Alternate wide, portrait and square crops for the gallery composition.
+// The full-size detail view always retains the original aspect ratio.
 const ratios = [1.5, 0.74, 1, 0.84, 1.32, 1, 0.72, 1.48, 0.91];
-export const mod = (value, size) => ((value % size) + size) % size;
 export const visibleDepth = 64;
+
+export function frameDepth(index, position, count) {
+  // On a short offline list, cycle the covers between near and far without
+  // ever sending the entire collection past the camera.
+  if (count < 10) return 12 + 3 * Math.sin(2 * Math.PI * (index / count - position / 16));
+  const span = Math.max(count, visibleDepth);
+  const depth = (index * span) / count - position + 5;
+  return ((depth % span) + span) % span;
+}
 
 export function buildFlight(works) {
   const featured = [],
@@ -40,7 +50,7 @@ export function buildFlight(works) {
     else rest.push(work);
   }
   featured.sort((a, b) => positions.get(a.id).index - positions.get(b.id).index);
-  // Interleave genres while preserving a stable flight path across page reloads.
+  // Sort by stable ID so changing directory order doesn't reshuffle the gallery.
   rest.sort((a, b) => a.id.localeCompare(b.id));
   return [...featured, ...rest].map((work, i) => {
     const pose = positions.get(work.id)?.layout;
