@@ -70,6 +70,16 @@ export default function Gallery({
   useLayoutEffect(() => {
     const surface = stage.current;
     const cards = [...surface.children];
+    const dimensions = sequence.map(({ aspectRatio }) => ({ aspectRatio }));
+    function measure(img) {
+      if (!img?.naturalHeight || !img.naturalWidth) return;
+      const item = dimensions[cards.indexOf(img.parentElement) % count];
+      if (item && !item.aspectRatio) {
+        item.aspectRatio = img.naturalWidth / img.naturalHeight;
+        return true;
+      }
+    }
+    for (const card of cards) measure(card.firstElementChild);
     const pointer = cursor.current,
       title = tip.current;
     const camera = travel.current;
@@ -117,11 +127,17 @@ export default function Gallery({
         slider.value = row === 0 && slider.valueAsNumber === count ? count : row.toFixed(2);
       }
       const next = new Set();
-      for (const { index, x, y, w, h, focusable } of visibleTiles(layout, camera, stride, size, sequence)) {
+      for (const { index, x, y, w, h, focusable } of visibleTiles(
+        layout,
+        camera,
+        stride,
+        size,
+        dimensions,
+      )) {
         const card = cards[index];
         next.add(card);
-        card.style.setProperty('--w', w + 'px');
-        card.style.setProperty('--h', h + 'px');
+        if (card.style.getPropertyValue('--w') !== w + 'px') card.style.setProperty('--w', w + 'px');
+        if (card.style.getPropertyValue('--h') !== h + 'px') card.style.setProperty('--h', h + 'px');
         if (card.hidden) card.hidden = false;
         const img = card.firstElementChild;
         if (img.dataset.src && !img.hasAttribute('src')) img.src = img.dataset.src;
@@ -292,6 +308,14 @@ export default function Gallery({
       }
     }
     const listeners = [
+      [
+        surface,
+        'load',
+        (event) => {
+          if (measure(event.target)) draw();
+        },
+        true,
+      ],
       [slider, 'pointerdown', beginSeek],
       [slider, 'input', seek],
       [window, 'blur', up],

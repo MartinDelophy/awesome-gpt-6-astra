@@ -4,13 +4,16 @@ import './WorkViewer.css';
 
 // Keep the small image visible while the original loads. A failed request
 // leaves the other image, or the title if neither cover is available.
-function Picture({ work, large = false }) {
+function Picture({ work, large = false, measure }) {
   const small = preview(work, true);
   const original = preview(work);
   const [ready, setReady] = useState(false);
   const full = large && original && original !== small;
   return (
-    <span className="wv-picture">
+    <span
+      className="wv-picture"
+      onLoadCapture={work.aspectRatio ? undefined : (event) => measure(work, event.target)}
+    >
       <span>{work.name}</span>
       {small && !ready && (
         <img
@@ -103,17 +106,24 @@ export default function WorkViewer({ sequence, initialIndex, zh, close }) {
     }
   }
 
+  const [ratios, setRatios] = useState({});
+  function measure(item, img) {
+    if (img.naturalWidth && img.naturalHeight) {
+      const ratio = img.naturalWidth / img.naturalHeight;
+      setRatios((known) => ({ ...known, [item.id]: ratio }));
+    }
+  }
   function neighbor(delta) {
     const item = sequence[(index + delta + count) % count];
     return (
       <button
         className={`wv-neighbor ${delta < 0 ? 'wv-prev' : 'wv-next'}`}
-        style={{ '--ratio': item.aspectRatio || 1.6 }}
+        style={{ '--ratio': item.aspectRatio || ratios[item.id] || 1.6 }}
         aria-label={`${delta < 0 ? previous : next} · ${item.name}`}
         onClick={() => move(delta)}
       >
         <span key={item.id} className="wv-mini">
-          <Picture work={item} />
+          <Picture measure={measure} work={item} />
         </span>
       </button>
     );
@@ -124,7 +134,7 @@ export default function WorkViewer({ sequence, initialIndex, zh, close }) {
     <dialog
       ref={dialog}
       className={`wv-viewer${expanded ? ' wv-expanded' : ''}`}
-      style={{ '--wv-direction': direction, '--ratio': work.aspectRatio || 1.6 }}
+      style={{ '--wv-direction': direction, '--ratio': work.aspectRatio || ratios[work.id] || 1.6 }}
       aria-labelledby={heading}
       onCancel={(event) => {
         event.preventDefault();
@@ -153,7 +163,7 @@ export default function WorkViewer({ sequence, initialIndex, zh, close }) {
           onClick={toggle}
         >
           <span key={work.id} className={`wv-main ${direction ? 'wv-turn' : 'wv-open'}`}>
-            <Picture work={work} large />
+            <Picture measure={measure} work={work} large />
           </span>
         </button>
         {count > 1 && !expanded && neighbor(-1)}

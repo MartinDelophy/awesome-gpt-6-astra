@@ -34,6 +34,10 @@ export default function Cover({ work, staged = false }) {
           draggable="false"
           referrerPolicy="no-referrer"
           decoding="async"
+          onLoad={({ currentTarget: img }) => {
+            if (!staged && !work.aspectRatio && img.naturalHeight)
+              img.parentElement.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight);
+          }}
           onError={recover}
         />
       )}

@@ -144,7 +144,7 @@ test('CSS matrices center the opening cover and bend opposite edges symmetricall
   for (const [width, height] of screens) {
     const layout = measureSheet(width, height);
     const { w, h, dx } = layout;
-    assert.ok(w > h);
+    assert.ok(Math.abs(w / h - 0.93 / 0.58) < 1e-9);
     const point = (x, u, v) => {
       const m = tileMatrix(layout, x, 0);
       assert.equal(m.length, 16);
