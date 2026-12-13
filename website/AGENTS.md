@@ -2,7 +2,7 @@
 
 ## User-approved production direction
 
-- Recreate the dark sidebar portfolio in the second image of the latest design set: `/Users/peng/.codex/generated_images/01a070a8-a02b-7402-8aee-afcd0acdbd88/exec-e733e08c-c404-4515-bd7c-8006561b58c4.png`.
+- Follow the owner's gallery video reference. Use a warm off-white full-screen perspective gallery with unframed images, a signature wordmark, compact slash navigation, a red active tab and a live frame counter. Scrolling or dragging moves through the works. Keep search and filters available in the catalog view.
 - This is a showcase for every kind of GPT-6 Astra work, not only games. Render only real entries from the upstream catalog; never ship the mockup's example projects.
 - Production is the [GitHub Pages project site](https://martindelophy.github.io/awesome-gpt-6-astra/). Keep all static assets and catalog URLs relative to the project directory. Leave custom domains and DNS unchanged.
 - The Pages workflow publishes the repository's README catalog on updates to main. Run `npm run build:pages` in `website` to generate and verify the static site. Keep the five-minute client refresh and the live upstream API for server-backed builds.

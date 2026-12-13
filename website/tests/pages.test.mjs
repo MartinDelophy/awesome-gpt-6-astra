@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
+import sharp from 'sharp';
 import { parseCatalogMarkdown } from '../server/catalog.js';
 
 const output = new URL('../dist/client/', import.meta.url);
@@ -33,11 +35,30 @@ test('Pages publishes the full catalog, translations and current fallback', () =
     assert.deepEqual(work.zh, expected && {
       name: expected.name, description: expected.description, sourceCategory: expected.sourceCategory,
     }, work.name);
-    if (works[i].imageUrl?.startsWith('https://raw.githubusercontent.com/' + catalog.source.repository + '/main/assets/screenshots/')) {
-      assert.match(work.imageUrl, /^\.\/previews\/[a-f0-9]+\.(jpe?g|png|webp)$/);
-      assert.ok(statSync(new URL(work.imageUrl, output)).size > 0);
-    } else if (work.imageUrl) {
-      assert.equal(new URL(work.imageUrl).protocol, 'https:');
+  }
+});
+
+test('Pages preserves full-size covers and emits proportional, content-hashed WebP thumbnails', async () => {
+  const works = parseCatalogMarkdown(readFileSync(new URL('../../README.md', import.meta.url), 'utf8'));
+  const upstream = `https://raw.githubusercontent.com/${catalog.source.repository}/main/assets/screenshots/`;
+  for (const [i, work] of catalog.works.entries()) {
+    const url = works[i].imageUrl;
+    if (!url?.startsWith(upstream)) {
+      assert.equal(work.imageUrl, url?.startsWith('https://') ? url : null, work.name);
+      assert.equal(work.thumbnailUrl, work.imageUrl, work.name);
+      continue;
     }
+    assert.match(work.imageUrl, /^\.\/previews\/[a-f0-9]+\.(jpe?g|png|webp)$/);
+    const original = readFileSync(new URL('../../assets/screenshots/' + url.slice(upstream.length), import.meta.url));
+    assert.ok(original.equals(readFileSync(new URL(work.imageUrl, output))), work.name);
+    const thumb = readFileSync(new URL(work.thumbnailUrl, output));
+    const hash = createHash('sha256').update(thumb).digest('hex').slice(0, 20);
+    assert.equal(work.thumbnailUrl, `./previews/${hash}.webp`, work.name);
+    const { width, height } = (await sharp(original).metadata()).autoOrient;
+    const scaled = await sharp(thumb).metadata();
+    const factor = Math.min(1, 540 / Math.max(width, height));
+    assert.equal(scaled.format, 'webp', work.name);
+    assert.equal(scaled.width, Math.round(width * factor), work.name);
+    assert.equal(scaled.height, Math.round(height * factor), work.name);
   }
 });
