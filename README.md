@@ -791,7 +791,7 @@ Role-playing, exploration, narrative adventures, and interactive stories.
 
 - **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Step over the edge of a painting to enter the next. Carry a lantern through Van Gogh’s village, row among Monet’s water lilies and ride a white crane over the mountains on a journey through 13 paintings.
   - Creator: [summerness](https://github.com/summerness)
-  - Platform: Free in browsers with WebGL 2. Desktop play with WASD worked without sign-in or installation. The creator also lists mobile touch controls.
+  - Platform: Free in browsers with WebGL 2. Desktop play with WASD worked without sign-in or installation. The creator reports mobile touch support, which we did not test.
   - GPT-6 Astra: [Creator statement](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — The creator used Astra in Codex to build 3D scenes with Three.js, animate the crane and the breaking wave, handle transitions between paintings and mix music with ambient sounds.
   - Resources: [Source](https://github.com/summerness/explore_painting) · [Recording credits](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [Play check and screenshot credits](assets/screenshots/starry-night-stroll/SOURCE.md)
   - Preview: ![A traveler carries a lantern along the path to the village in The Starry Night.](assets/screenshots/starry-night-stroll/gameplay.jpg)

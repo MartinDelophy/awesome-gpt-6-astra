@@ -470,11 +470,11 @@ Défense de tours, cartes stratégiques, gestion, construction et bacs à sable 
 
 Jeux de rôle, exploration, aventures narratives et histoires interactives.
 
-- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Rejoignez le bord de chacun des 13 tableaux pour entrer dans le suivant. Parcourez La Nuit étoilée à pied, ramez parmi les nymphéas de Monet et survolez les montagnes à dos de grue blanche.
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Rejoignez le bord de chacun des 13 tableaux pour entrer dans le suivant. Lanterne à la main, traversez le village de La Nuit étoilée de Van Gogh, ramez parmi les nymphéas de Monet et survolez les montagnes à dos de grue blanche.
   - Créateur: [summerness](https://github.com/summerness)
-  - Plateforme: Selon le créateur, le jeu est gratuit et accessible sans compte ni installation sur ordinateur ou mobile avec un navigateur compatible WebGL 2.
-  - GPT-6 Astra: [Issue #147](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — Le créateur a utilisé Astra pour créer les scènes 3D avec Three.js, animer les transitions entre tableaux et le vol de la grue, et mixer les sons.
-  - Ressources: [Code source](https://github.com/summerness/explore_painting) · [Crédits de la capture](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - Plateforme: Gratuit dans les navigateurs compatibles WebGL 2. Sur ordinateur, nous avons pu jouer avec les touches WASD sans compte ni installation. Nous n’avons pas testé les commandes tactiles sur téléphone indiquées par le créateur.
+  - GPT-6 Astra: [Témoignage du créateur](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — Le créateur a utilisé Astra dans Codex pour créer les scènes 3D avec Three.js, animer le vol de la grue et le déferlement de la vague, gérer les transitions entre tableaux et mixer la musique avec les sons d’ambiance.
+  - Ressources: [Code source](https://github.com/summerness/explore_painting) · [Crédits des enregistrements](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [Essai du jeu et crédits de la capture (en anglais)](assets/screenshots/starry-night-stroll/SOURCE.md)
   - Aperçu: ![Dans La Nuit étoilée de Van Gogh, un voyageur éclaire de sa lanterne le chemin qui mène au village.](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — Explorez Cedar House, interrogez ses occupants et résolvez un meurtre en chambre close dans une courte aventure policière en 2,5D.

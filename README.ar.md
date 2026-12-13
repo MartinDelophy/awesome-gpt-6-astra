@@ -472,11 +472,11 @@
 
 تقمص الأدوار والاستكشاف والمغامرات السردية والقصص التفاعلية.
 
-- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — عندما تصل إلى حافة لوحة، تدخل اللوحة التالية. في رحلتك عبر 13 لوحة، تجوّل سيرًا على الأقدام، وجدّف بين زنابق الماء في لوحة مونيه، وحلّق فوق الجبال على ظهر طائر كركي أبيض.
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — عندما تصل إلى حافة لوحة، تدخل اللوحة التالية. في رحلتك عبر 13 لوحة، تجوّل حاملًا فانوسًا في قرية فان غوخ، وجدّف بين زنابق الماء في لوحة مونيه، وحلّق فوق الجبال على ظهر طائر كركي أبيض.
   - المبدع: [summerness](https://github.com/summerness)
-  - المنصة: بحسب المبدع، اللعبة مجانية وتعمل على متصفحات الحاسوب والهاتف التي تدعم WebGL 2 دون تسجيل دخول أو تثبيت.
-  - GPT-6 Astra: [Issue #147](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — يذكر المبدع أن Astra ساعده في بناء المشاهد باستخدام Three.js، وتنفيذ الانتقالات بين اللوحات وطيران الكركي، وضبط تبدّل الموسيقى ومزج أصوات البيئة المحيطة.
-  - موارد التطوير: [الشيفرة المصدرية](https://github.com/summerness/explore_painting) · [مصدر لقطة الشاشة](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - المنصة: اللعبة مجانية في المتصفحات التي تدعم WebGL 2. جرّبنا اللعب على الحاسوب بمفاتيح WASD دون تسجيل دخول أو تثبيت. يذكر المبدع أن اللعبة تدعم التحكم باللمس على الهاتف أيضًا، ولم نختبره.
+  - GPT-6 Astra: [وصف المبدع](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — استعان المبدع بـ Astra في Codex لبناء مشاهد ثلاثية الأبعاد باستخدام Three.js، وتحريك الكركي أثناء طيرانه والموجة أثناء انكسارها، وتنفيذ الانتقالات بين اللوحات ومزج الموسيقى بأصوات البيئة المحيطة.
+  - موارد التطوير: [الشيفرة المصدرية](https://github.com/summerness/explore_painting) · [مصادر التسجيلات وأصحابها](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [تجربة اللعب ومصدر لقطة الشاشة (بالإنجليزية)](assets/screenshots/starry-night-stroll/SOURCE.md)
   - معاينة: ![مسافر يحمل فانوسًا ويسير على درب نحو القرية في لوحة «ليلة النجوم».](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — استكشف Cedar House وتحدث إلى الغرباء لحل جريمة قتل في غرفة مغلقة ضمن مغامرة تحقيق قصيرة بتقنية 2.5D.

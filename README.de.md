@@ -470,11 +470,11 @@ Tower Defense, strategische Kartenspiele, Aufbau-, Management- und Simulationssp
 
 Rollenspiele, Erkundung, erzählerische Abenteuer und interaktive Geschichten.
 
-- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Am Rand jedes der 13 Gemälde gelangst du ins nächste. Wandere durch die Sternennacht, rudere zwischen Monets Seerosen hindurch und fliege auf dem Rücken eines weißen Kranichs über die Berge.
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Am Rand jedes der 13 Gemälde gelangst du ins nächste. Wandere mit einer Laterne durch das Dorf in van Goghs Sternennacht, rudere zwischen Monets Seerosen hindurch und fliege auf dem Rücken eines weißen Kranichs über die Berge.
   - Entwickler: [summerness](https://github.com/summerness)
-  - Plattform: Laut Entwickler kostenlos in Browsern mit WebGL 2 auf Computern und Mobilgeräten spielbar, ohne Anmeldung oder Installation.
-  - GPT-6 Astra: [Issue #147](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — Der Entwickler nutzte Astra für die 3D-Szenen in Three.js, die Bildübergänge, den Flug des Kranichs und die Tonmischung.
-  - Materialien: [Quellcode](https://github.com/summerness/explore_painting) · [Bildnachweis](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - Plattform: Kostenlos in Browsern mit WebGL 2. Im Test am Computer funktionierte die Steuerung mit WASD ohne Anmeldung oder Installation. Die vom Entwickler angegebene Touchsteuerung für Smartphones haben wir nicht getestet.
+  - GPT-6 Astra: [Angaben des Entwicklers](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — Der Entwickler nutzte Astra in Codex, um 3D-Szenen mit Three.js zu gestalten, den Flug des Kranichs und die brechende Welle zu animieren, die Bildübergänge umzusetzen und Musik mit Umgebungsgeräuschen zu mischen.
+  - Materialien: [Quellcode](https://github.com/summerness/explore_painting) · [Quellen der Tonaufnahmen](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [Spieltest und Bildnachweis (Englisch)](assets/screenshots/starry-night-stroll/SOURCE.md)
   - Vorschau: ![Ein Reisender mit einer Laterne folgt in van Goghs „Sternennacht“ dem Weg zum Dorf.](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — Erkunde Cedar House, befrage Fremde und löse einen Mord im verschlossenen Zimmer in einem kurzen 2,5D-Detektivabenteuer.

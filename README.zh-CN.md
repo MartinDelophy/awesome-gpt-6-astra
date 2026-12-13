@@ -791,7 +791,7 @@
 
 - **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — 从《星月夜》的村庄提灯出发，走到画边就能进入下一幅。一路穿行于 13 幅名画，在莫奈的《睡莲》间泛舟，乘白鹤飞越《千里江山图》。
   - 作者：[summerness](https://github.com/summerness)
-  - 平台：支持 WebGL 2 的浏览器，免费。桌面端实测可用 WASD 行走，无需登录或安装。作者说明手机端支持触屏操作。
+  - 平台：支持 WebGL 2 的浏览器，免费。桌面端实测可用 WASD 行走，无需登录或安装。据作者介绍，手机端支持触屏操作，本次未实测。
   - GPT-6 Astra：[作者说明](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — 作者在 Codex 中使用 Astra 协助搭建 Three.js 三维场景，实现巨浪翻卷、白鹤飞行和跨画转场，并调整配乐切换与环境音混合。
   - 开发资料：[源码](https://github.com/summerness/explore_painting) · [录音署名](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [试玩记录与截图来源](assets/screenshots/starry-night-stroll/SOURCE.md)
   - 预览：![《星月夜》中，旅人提着灯沿小路走向村庄。](assets/screenshots/starry-night-stroll/gameplay.jpg)

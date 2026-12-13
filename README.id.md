@@ -470,11 +470,11 @@ Pertahanan menara, kartu strategi, pengelolaan, pembangunan, dan sandbox simulas
 
 Permainan peran, eksplorasi, petualangan naratif, dan cerita interaktif.
 
-- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Berjalanlah ke tepi lukisan untuk masuk ke lukisan berikutnya. Jelajahi 13 lukisan terkenal sambil mendayung di antara teratai Monet dan terbang melintasi pegunungan di punggung burung jenjang putih.
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Berjalanlah ke tepi lukisan untuk masuk ke lukisan berikutnya. Dalam perjalanan melintasi 13 lukisan, susuri desa Van Gogh dengan lentera, dayung perahu di antara teratai Monet, lalu terbang melintasi pegunungan di punggung burung jenjang putih.
   - Kreator: [summerness](https://github.com/summerness)
-  - Platform: Menurut kreator, gim ini gratis dan bisa dimainkan tanpa login atau instalasi di peramban komputer dan ponsel yang mendukung WebGL 2.
-  - GPT-6 Astra: [Issue #147](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — Kreator menggunakan Astra di Codex untuk membangun adegan 3D dengan Three.js, membuat transisi antarlukisan dan animasi terbang burung jenjang, serta memadukan musik dan suara lingkungan.
-  - Materi pengembangan: [Kode sumber](https://github.com/summerness/explore_painting) · [Sumber tangkapan layar](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - Platform: Gratis di peramban yang mendukung WebGL 2. Saat mencobanya di komputer, kami bisa bergerak dengan tombol WASD tanpa login atau instalasi. Menurut kreator, gim ini juga mendukung kontrol sentuh di ponsel, tetapi kami belum mencobanya.
+  - GPT-6 Astra: [Pernyataan kreator](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — Kreator menggunakan Astra di Codex untuk membangun adegan 3D dengan Three.js, menganimasikan burung jenjang yang terbang dan ombak besar yang pecah, membuat transisi antarlukisan, serta memadukan musik dengan suara lingkungan.
+  - Materi pengembangan: [Kode sumber](https://github.com/summerness/explore_painting) · [Kredit rekaman](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [Catatan uji coba dan sumber tangkapan layar (bahasa Inggris)](assets/screenshots/starry-night-stroll/SOURCE.md)
   - Pratinjau: ![Seorang pengelana membawa lentera di jalan setapak menuju desa dalam lukisan The Starry Night.](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — Jelajahi Cedar House, berbicara dengan orang asing dan pecahkan pembunuhan ruang terkunci dalam petualangan detektif 2.5D singkat.

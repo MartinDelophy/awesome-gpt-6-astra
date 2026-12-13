@@ -470,11 +470,11 @@ Defensa de torres, cartas estratégicas, gestión, construcción y simulación d
 
 Juegos de rol, exploración, aventuras narrativas e historias interactivas.
 
-- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Al llegar al borde de cada uno de los 13 cuadros, pasas al siguiente. Pasea por La noche estrellada, rema entre los nenúfares de Monet y sobrevuela las montañas a lomos de una grulla blanca.
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Al llegar al borde de cada uno de los 13 cuadros, pasas al siguiente. Recorre con un farol el pueblo de La noche estrellada de Van Gogh, rema entre los nenúfares de Monet y sobrevuela las montañas a lomos de una grulla blanca.
   - Creador: [summerness](https://github.com/summerness)
-  - Plataforma: Según el creador, se puede jugar gratis, sin iniciar sesión ni instalar nada, en navegadores de escritorio y móviles compatibles con WebGL 2.
-  - GPT-6 Astra: [Issue #147](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — El creador usó Astra para montar las escenas 3D con Three.js, animar las transiciones entre cuadros y el vuelo de la grulla, y mezclar el sonido.
-  - Recursos: [Código fuente](https://github.com/summerness/explore_painting) · [Créditos de la captura](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - Plataforma: Gratis en navegadores compatibles con WebGL 2. En el ordenador pudimos jugar con las teclas WASD sin iniciar sesión ni instalar nada. No probamos los controles táctiles para móviles que describe el creador.
+  - GPT-6 Astra: [Testimonio del creador](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — El creador usó Astra en Codex para crear las escenas 3D con Three.js, animar el vuelo de la grulla y el momento en que rompe la ola, gestionar las transiciones entre cuadros y mezclar la música con los sonidos ambientales.
+  - Recursos: [Código fuente](https://github.com/summerness/explore_painting) · [Créditos de las grabaciones](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [Prueba del juego y créditos de la captura (en inglés)](assets/screenshots/starry-night-stroll/SOURCE.md)
   - Vista previa: ![Un viajero con un farol sigue el camino hacia el pueblo en La noche estrellada de Van Gogh.](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — Explora Cedar House, habla con desconocidos y resuelve un asesinato en una habitación cerrada en una breve aventura detectivesca 2.5D.

@@ -470,11 +470,11 @@
 
 ロールプレイング、探索、物語を楽しむ冒険、インタラクティブなストーリー。
 
-- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — 絵の端まで歩くと、次の一枚へ。モネの睡蓮の間を舟で進み、白い鶴に乗って山々を越えながら、13枚の名画を旅します。
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — 絵の端まで歩くと、次の一枚へ。ゴッホの村をランタン片手に歩き、モネの睡蓮の間を舟で進み、白い鶴に乗って山々を越えながら、13枚の名画を旅します。
   - 作者: [summerness](https://github.com/summerness)
-  - 対応環境: 作者によると、WebGL 2 対応の PC・スマートフォンのブラウザーで無料で遊べます。ログインやインストールは不要です。
-  - GPT-6 Astra: [Issue #147](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — 作者は Codex で Astra を使い、Three.js による立体空間の構築、絵の切り替え、鶴の飛行、音楽と環境音の調整を行ったと説明しています。
-  - 開発資料: [ソースコード](https://github.com/summerness/explore_painting) · [スクリーンショットの出典](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - 対応環境: WebGL 2 対応のブラウザーで無料で遊べます。PC ではログインやインストールなしで WASD キーで移動できることを確認しました。作者によるとスマートフォンのタッチ操作にも対応していますが、こちらは未検証です。
+  - GPT-6 Astra: [作者の説明](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — 作者は Codex で Astra を使って Three.js で 3D シーンを作り、白い鶴が飛ぶ様子や大波が砕ける動き、絵から絵への移り変わりを表現し、音楽と環境音をミックスしました。
+  - 開発資料: [ソースコード](https://github.com/summerness/explore_painting) · [録音のクレジット](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [プレイ記録とスクリーンショットの出典（英語）](assets/screenshots/starry-night-stroll/SOURCE.md)
   - プレビュー: ![『星月夜』の村へ続く小道を、ランタンを手に歩く旅人。](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — Cedar Houseを探索し、住人と会話して密室殺人の謎を解く短編2.5D探偵アドベンチャー。
