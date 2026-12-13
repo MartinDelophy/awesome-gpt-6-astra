@@ -56,8 +56,8 @@ body:has(dialog[open]), body:has(.gallery-mode) {overflow: hidden; overscroll-be
 .stage:active {cursor:grabbing}
 .lens-filters {position:absolute; pointer-events:none}
 .lens {
-  pointer-events:none; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
-  mask-image:linear-gradient(to right,#000,transparent 16%,transparent 84%,#000);
+  pointer-events:none; backdrop-filter:blur(1.5px); -webkit-backdrop-filter:blur(1.5px);
+  mask-image:linear-gradient(to right,#000,transparent 8%,transparent 92%,#000);
 }
 .frame {
   display:grid; place-items:center; position:absolute; left:0; top:0;

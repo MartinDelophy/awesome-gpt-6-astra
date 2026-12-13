@@ -16,7 +16,7 @@
 [发布工作流](../.github/workflows/pages.yml) 在 `main` 分支上的中英文 README、`assets/screenshots/`、`website/` 或工作流本身更新时自动运行。也可以在 GitHub Actions 里选择 **Publish GitHub Pages**，从 `main` 手动发布。仓库的 Pages 发布源需选择 GitHub Actions。
 
 - [英文目录](../README.md) 决定作品顺序、分类、试玩地址和资料链接。[中文目录](../README.zh-CN.md) 提供中文标题、介绍和分类名称。构建时优先按试玩地址匹配译文，缺少译文时显示英文。
-- [构建脚本](scripts/prepare-pages.mjs) 把目录写入 `dist/client/data/catalog.json`，同时生成同版备用目录。画廊和目录优先使用构建时生成的 WebP 缩略图，长边不超过 540 像素。详情页使用原图。外部 HTTPS 封面保留原链接，图片加载失败时仍可打开作品。
+- [构建脚本](scripts/prepare-pages.mjs) 把目录写入 `dist/client/data/catalog.json`，同时生成同版备用目录。画廊从原图按构图裁出最高 720 × 960 的竖版 WebP，不放大低分辨率素材。目录继续使用长边最高 540 像素的缩略图。详情页使用原图。外部 HTTPS 封面保留原链接，图片加载失败时仍可打开作品。
 - 页面首次打开时读取静态目录，在前台每 5 分钟复查一次。切回页面时，若距离上次请求已超过 1 分钟，也会检查。请求失败时优先保留最近可用的目录。
 - Pages 项目路径为 `/awesome-gpt-6-astra/`。构建产物使用相对路径，部署无需自定义域名、DNS 记录或独立 API 服务。
 

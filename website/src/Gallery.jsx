@@ -23,8 +23,8 @@ function EdgeFilters() {
       <defs>
         {[-1, 1].map((side) => (
           <filter id={side < 0 ? 'lens-left' : 'lens-right'} key={side} colorInterpolationFilters="sRGB">
-            <feOffset in="SourceGraphic" dx={side * 2.4} result="redShift" />
-            <feOffset in="SourceGraphic" dx={-side * 2.4} result="blueShift" />
+            <feOffset in="SourceGraphic" dx={side * 1.2} result="redShift" />
+            <feOffset in="SourceGraphic" dx={-side * 1.2} result="blueShift" />
             <feColorMatrix in="redShift" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
             <feColorMatrix
               in="SourceGraphic"
@@ -38,7 +38,7 @@ function EdgeFilters() {
             />
             <feBlend in="red" in2="green" mode="screen" result="rg" />
             <feBlend in="rg" in2="blue" mode="screen" />
-            <feGaussianBlur stdDeviation="1.6 .45" />
+            <feGaussianBlur stdDeviation=".6 .2" />
           </filter>
         ))}
       </defs>
