@@ -4,8 +4,8 @@
 
 - Recreate the dark sidebar portfolio in the second image of the latest design set: `/Users/peng/.codex/generated_images/01a070a8-a02b-7402-8aee-afcd0acdbd88/exec-e733e08c-c404-4515-bd7c-8006561b58c4.png`.
 - This is a showcase for every kind of GPT-6 Astra work, not only games. Render only real entries from the upstream catalog; never ship the mockup's example projects.
-- Read the public upstream `MartinDelophy/awesome-gpt-6-astra` catalog at runtime. New works must appear without manual content updates or a rebuild. Five-minute automatic checks are the current refresh policy.
-- Production deployment is an independent Vercel project with Root Directory `website` and domain `astragames.aigccreative.com`. The existing `aigc-creative` Vercel project and `aigccreative.com` radar site are separate.
+- Production is the [GitHub Pages project site](https://martindelophy.github.io/awesome-gpt-6-astra/). Keep all static assets and catalog URLs relative to the project directory. Leave custom domains and DNS unchanged.
+- The Pages workflow publishes the repository's README catalog on updates to main. Run `npm run build:pages` in `website` to generate and verify the static site. Keep the five-minute client refresh and the live upstream API for server-backed builds.
 - Keep the optional Sites-ready starter runtime intact; Vercel uses the Node handlers in `api/` and static files in `dist/client`.
 
 Run the local server yourself and open the preview in the browser available to this environment. Do not give the user server-start instructions when you can run it.
