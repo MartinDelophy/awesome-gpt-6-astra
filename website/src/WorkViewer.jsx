@@ -1,18 +1,16 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { preview, REPO, safeUrl } from './catalog.js';
-import { cropFor } from './flight.js';
 import './WorkViewer.css';
 
 // Keep the small image visible while the original loads. A failed request
 // leaves the other image, or the title if neither cover is available.
 function Picture({ work, large = false }) {
-  const { x, y, zoom } = cropFor(work);
   const small = preview(work, true);
   const original = preview(work);
   const [ready, setReady] = useState(false);
   const full = large && original && original !== small;
   return (
-    <span className="wv-picture" style={{ '--wv-crop': `${x}% ${y}%`, '--wv-zoom': zoom }}>
+    <span className="wv-picture">
       <span>{work.name}</span>
       {small && !ready && (
         <img
@@ -59,13 +57,7 @@ export default function WorkViewer({ sequence, initialIndex, zh, close }) {
   const [expanded, setExpanded] = useState(false);
   const work = sequence[index];
   const count = sequence.length;
-  const number = String((work.sourceOrder ?? index) + 1).padStart(4, '0');
   const author = work.author?.name;
-  // On the small paper slip use one title, keeping both in the full caption.
-  const names = work.name.split(' / ');
-  const cjk = /[\u3040-\u9fff]/;
-  const bilingual = names.length === 2 && cjk.test(names[0]) !== cjk.test(names[1]);
-  const shortName = bilingual ? names.find((name) => cjk.test(name) === zh) : work.name;
   const profile = safeUrl(work.author?.url);
   const demo = safeUrl(work.demoUrl);
   const source = safeUrl(work.sourceUrl) || safeUrl(work.repoUrl) || REPO;
@@ -116,6 +108,7 @@ export default function WorkViewer({ sequence, initialIndex, zh, close }) {
     return (
       <button
         className={`wv-neighbor ${delta < 0 ? 'wv-prev' : 'wv-next'}`}
+        style={{ '--ratio': item.aspectRatio || 1.6 }}
         aria-label={`${delta < 0 ? previous : next} · ${item.name}`}
         onClick={() => move(delta)}
       >
@@ -131,7 +124,7 @@ export default function WorkViewer({ sequence, initialIndex, zh, close }) {
     <dialog
       ref={dialog}
       className={`wv-viewer${expanded ? ' wv-expanded' : ''}`}
-      style={{ '--wv-direction': direction }}
+      style={{ '--wv-direction': direction, '--ratio': work.aspectRatio || 1.6 }}
       aria-labelledby={heading}
       onCancel={(event) => {
         event.preventDefault();
@@ -161,14 +154,6 @@ export default function WorkViewer({ sequence, initialIndex, zh, close }) {
         >
           <span key={work.id} className={`wv-main ${direction ? 'wv-turn' : 'wv-open'}`}>
             <Picture work={work} large />
-            {!expanded && (
-              <span className="wv-label" aria-hidden="true">
-                <small>Astra · No. {number}</small>
-                <em>{shortName}</em>
-                {author && <span>{author}</span>}
-                <span>{work.sourceCategory}</span>
-              </span>
-            )}
           </span>
         </button>
         {count > 1 && !expanded && neighbor(-1)}

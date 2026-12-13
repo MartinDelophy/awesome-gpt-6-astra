@@ -1,7 +1,7 @@
 dialog.wv-viewer {
   --wv-serif: 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', serif;
-  --wv-width: min(41.25svh, 59vw);
-  --wv-height: calc(var(--wv-width) * 4 / 3);
+  --wv-width: min(calc(55svh * var(--ratio)), 66vw);
+  --wv-height: calc(var(--wv-width) / var(--ratio));
   --wv-side: min(14svh, 11vw);
   --wv-inset: min(2vw, 3svh);
   --wv-travel: calc(50vw - var(--wv-inset) - var(--wv-side) / 2);
@@ -62,9 +62,7 @@ dialog.wv-viewer {
 }
 .wv-picture:has(img:not([hidden])) > span { visibility: hidden; }
 .wv-picture img {
-  object-fit: cover;
-  object-position: var(--wv-crop);
-  transform: scale(var(--wv-zoom));
+  object-fit: contain;
   user-select: none;
 }
 .wv-open { animation: wv-open .54s var(--wv-ease) backwards; }
@@ -72,7 +70,7 @@ dialog.wv-viewer {
 .wv-neighbor {
   position: absolute;
   width: var(--wv-side);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: var(--ratio);
   top: 50%;
   transform: translateY(-50%);
 }
@@ -85,28 +83,6 @@ dialog.wv-viewer {
   animation: wv-neighbor .34s .32s var(--wv-ease) backwards;
 }
 .wv-mini .wv-picture > span { font-size: clamp(9px, 1.45svh, 14px); }
-.wv-label {
-  position: absolute;
-  display: grid;
-  align-content: center;
-  width: 54%;
-  height: 17.5%;
-  right: -11.5%;
-  bottom: 6.3%;
-  padding: 0 3.1%;
-  border-top: clamp(2px, .33svh, 5px) solid var(--accent);
-  background: #fbfaf3;
-  color: #2c3125;
-  box-shadow: 0 8px 21px -6px #39332335, 0 2px 5px #241e150d;
-  transform: rotate(-2.25deg);
-  text-align: left;
-  font: 400 calc(var(--wv-width) * .026)/1.42 'Courier New', monospace;
-  animation: wv-label .33s .51s var(--wv-ease) backwards;
-  transition: transform .3s var(--wv-ease);
-}
-.wv-label > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.wv-label small { color: #797a6f; text-transform: uppercase; font-size: .86em; }
-.wv-label em { font: italic 1.56em/1.35 var(--wv-serif); }
 .wv-caption {
   width: min(92%, 850px);
   margin: clamp(13px, 2.35svh, 32px) auto 0;
@@ -167,18 +143,16 @@ dialog.wv-expanded { padding-top: 4svh; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .wv-neighbor:hover .wv-mini { transform: scale(1.085); }
-  .wv-cover:hover .wv-label { transform: translateY(-2%) rotate(-3deg); }
 }
 @media (max-width: 650px) {
   dialog.wv-viewer { --wv-side: 11.5vw; --wv-inset: 1.5vw; }
   .wv-actions > * { font-size: clamp(11px, 3.5vw, 15px); padding-inline: 1.65vw; min-height: 44px; }
   .wv-caption h2 { font-size: clamp(21px, 6.25vw, 29px); }
   .wv-caption p { font-size: 12px; }
-  .wv-label {font-size: max(7px, calc(var(--wv-width) * .026)); height: max(48px, 17.5%)}
 }
 @media (max-height: 600px) {
   dialog.wv-viewer {
-    --wv-width: min(40svh, 53vw);
+    --wv-width: min(calc(50svh * var(--ratio)), 64vw);
     padding-top: max(8px, 42svh - var(--bar) - var(--wv-height) / 2);
     padding-bottom: 4px;
   }
@@ -198,7 +172,6 @@ dialog.wv-expanded { padding-top: 4svh; }
   from { opacity: 0; transform: translateX(calc(var(--wv-direction) * var(--wv-side) * .42)) scale(1.15); }
 }
 @keyframes wv-caption { from { opacity: 0; filter: blur(2px); transform: translateY(6px); } }
-@keyframes wv-label { from { opacity: 0; transform: translateY(25%) rotate(3deg); } }
 @media (prefers-reduced-motion: reduce) {
   dialog.wv-viewer, .wv-viewer * { animation: none !important; transition: none !important; }
 }

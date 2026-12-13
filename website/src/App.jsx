@@ -225,7 +225,7 @@ function Catalog({
         {results.slice(0, limit).map((work, index) => (
           <article key={work.id}>
             <button className="tile" onClick={() => onSelect(index, results)} aria-label={work.name}>
-              <span className="tile-picture">
+              <span className="tile-picture" style={{ '--ratio': work.aspectRatio }}>
                 <Cover work={work} />
               </span>
               <span className="tile-label">

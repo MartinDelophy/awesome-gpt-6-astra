@@ -3,7 +3,6 @@ import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { cropFor } from '../src/flight.js';
 import { parseCatalogMarkdown, README_URL, REFRESH_SECONDS, REPOSITORY } from '../server/catalog.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -20,26 +19,6 @@ function publishImage(bytes, extension) {
   const target = `previews/${hash}.${extension}`;
   writeFileSync(join(output, target), bytes);
   return './' + target;
-}
-
-// Match the gallery's object-fit: cover, object-position and centered zoom
-// before shrinking. A 540px landscape thumbnail loses most of its pixels here.
-async function portrait(bytes, work) {
-  const image = sharp(bytes).autoOrient();
-  const { width, height } = (await image.metadata()).autoOrient;
-  const { x, y, zoom } = cropFor(work);
-  const scale = Math.min(width / 3, height / 4);
-  const region = (size, span, position) => {
-    const length = Math.max(1, Math.round(span / zoom));
-    const start = (size - span) * position / 100 + (span - length) / 2;
-    return [Math.max(0, Math.min(size - length, Math.round(start))), length];
-  };
-  const [left, w] = region(width, 3 * scale, x);
-  const [top, h] = region(height, 4 * scale, y);
-  return image.extract({ left, top, width: w, height: h })
-    .resize(720, 960, { fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 91, smartSubsample: true })
-    .toBuffer();
 }
 
 async function cover(work) {
@@ -64,9 +43,15 @@ async function cover(work) {
   } catch (cause) {
     throw new Error(`Cannot generate a thumbnail for ${url}`, { cause });
   }
+  const { width, height } = (await sharp(bytes).metadata()).autoOrient;
+  const gallery = await sharp(bytes).autoOrient()
+    .resize(1080, 1080, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 90, smartSubsample: true })
+    .toBuffer();
   return {
+    aspectRatio: width / height,
     imageUrl: publishImage(bytes, extension.toLowerCase()),
-    galleryUrl: publishImage(await portrait(bytes, work), 'webp'),
+    galleryUrl: publishImage(gallery, 'webp'),
     thumbnailUrl: publishImage(thumbnail, 'webp'),
   };
 }

@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import sharp from 'sharp';
-import { cropFor } from '../src/flight.js';
 import { parseCatalogMarkdown } from '../server/catalog.js';
 
 const output = new URL('../dist/client/', import.meta.url);
@@ -73,7 +72,7 @@ test('Pages preserves full-size covers and emits proportional, content-hashed We
   }
 });
 
-test('Gallery portraits keep available source detail and use immutable local URLs', async () => {
+test('Gallery images preserve the original aspect ratio and use immutable local URLs', async () => {
   for (const work of catalog.works) {
     if (!work.imageUrl?.startsWith('./previews/')) {
       assert.equal(work.galleryUrl, undefined);
@@ -84,10 +83,11 @@ test('Gallery portraits keep available source detail and use immutable local URL
     assert.equal(work.galleryUrl, `./previews/${hash}.webp`, work.name);
     const original = readFileSync(new URL(work.imageUrl, output));
     const { width, height } = (await sharp(original).metadata()).autoOrient;
-    const portrait = await sharp(bytes).metadata();
-    const expected = Math.min(960, Math.min(height, width * 4 / 3) / cropFor(work).zoom);
-    assert.equal(portrait.format, 'webp');
-    assert.ok(Math.abs(portrait.height - expected) <= 1, work.name);
-    assert.ok(Math.abs(portrait.width - expected * 0.75) <= 1, work.name);
+    const scaled = await sharp(bytes).metadata();
+    const factor = Math.min(1, 1080 / Math.max(width, height));
+    assert.equal(work.aspectRatio, width / height);
+    assert.equal(scaled.format, 'webp');
+    assert.ok(Math.abs(scaled.height - height * factor) <= 1, work.name);
+    assert.ok(Math.abs(scaled.width - width * factor) <= 1, work.name);
   }
 });

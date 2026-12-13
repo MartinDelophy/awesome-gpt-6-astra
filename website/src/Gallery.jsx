@@ -1,7 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { Cursor, HandPalm, Pause, Play } from '@phosphor-icons/react';
 import {
-  cropFor,
   measureSheet,
   orderCovers,
   rowStride,
@@ -60,9 +59,9 @@ export default function Gallery({
   const sequence = useMemo(() => orderCovers(works), [works]);
   const count = sequence.length;
   const stride = rowStride(count);
-  // At most twelve rows are mounted, including a buffer on both edges. Reuse
+  // At most sixteen rows are mounted, including a buffer on both edges. Reuse
   // the catalog cyclically if a small fallback snapshot cannot fill the wall.
-  const size = count * Math.ceil((stride * 12) / count);
+  const size = count * Math.ceil((stride * 16) / count);
   const stage = useRef(null),
     position = useRef(null),
     tip = useRef(null),
@@ -92,8 +91,6 @@ export default function Gallery({
 
     function resize() {
       layout = measureSheet(surface.clientWidth, surface.clientHeight);
-      surface.style.setProperty('--w', layout.w + 'px');
-      surface.style.setProperty('--h', layout.h + 'px');
       invalidate();
     }
     function clearHover() {
@@ -120,15 +117,17 @@ export default function Gallery({
         slider.value = row === 0 && slider.valueAsNumber === count ? count : row.toFixed(2);
       }
       const next = new Set();
-      for (const { index, x, y, focusable } of visibleTiles(layout, camera, stride, size)) {
+      for (const { index, x, y, w, h, focusable } of visibleTiles(layout, camera, stride, size, sequence)) {
         const card = cards[index];
         next.add(card);
+        card.style.setProperty('--w', w + 'px');
+        card.style.setProperty('--h', h + 'px');
         if (card.hidden) card.hidden = false;
         const img = card.firstElementChild;
         if (img.dataset.src && !img.hasAttribute('src')) img.src = img.dataset.src;
         const edge = Math.abs(x) > layout.width * 0.32 ? (x < 0 ? 'left' : 'right') : '';
         if (card.dataset.edge !== edge) card.dataset.edge = edge;
-        card.style.transform = 'matrix3d(' + tileMatrix(layout, x, y).join(',') + ')';
+        card.style.transform = 'matrix3d(' + tileMatrix({ ...layout, w, h }, x, y).join(',') + ')';
         const tab = focusable ? 0 : -1;
         if (card.tabIndex !== tab) card.tabIndex = tab;
       }
@@ -336,7 +335,6 @@ export default function Gallery({
         {Array.from({ length: size }, (_, i) => {
           const index = i % count;
           const work = sequence[index];
-          const crop = cropFor(work);
           return (
             <button
               type="button"
@@ -349,14 +347,7 @@ export default function Gallery({
                 onSelect(index, sequence);
               }}
             >
-              <Cover
-                work={work}
-                staged
-                style={{
-                  objectPosition: crop.x + '% ' + crop.y + '%',
-                  transform: 'scale(' + crop.zoom + ')',
-                }}
-              />
+              <Cover work={work} staged />
             </button>
           );
         })}
