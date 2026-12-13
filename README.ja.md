@@ -4,7 +4,7 @@
 
 # Awesome GPT-6 Astra
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 105](https://img.shields.io/badge/Cases-105-58a6ff?style=flat-square)](https://astragames.aigccreative.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 106](https://img.shields.io/badge/Cases-106-58a6ff?style=flat-square)](https://astragames.aigccreative.com/)
 
 **GPT-6 Astra で作られた、遊んでみたくなるゲームを集めています。**
 
@@ -22,9 +22,9 @@
 
 ## はじめに
 
-現在、**105件のゲームとインタラクティブ作品**を掲載しています。三国志の領土戦略、木製の組木パズルとスライドパズル、柔らかい果物の合成、プロシージャルな都市建設 2048、ワンボタン飛行、魔法の絨毯での戦闘、全5ステージの弾幕シューティング、島の電力網を使うタワーディフェンス、荒野でのサバイバル、水中での魚捕り、寿司店経営と島での農作業、海湾サーキットのカートレース、ペリカンとの海岸サイクリング、卓上玩具の 3D ゲーム化、3D の室内装飾、そして Orbital Garden。作品名をクリックすると、ブラウザーで直接遊べます。
+現在、**106件のゲームとインタラクティブ作品**を掲載しています。三国志の領土戦略、木製の組木パズルとスライドパズル、柔らかい果物の合成、プロシージャルな都市建設 2048、ワンボタン飛行、魔法の絨毯での戦闘、全5ステージの弾幕シューティング、島の電力網を使うタワーディフェンス、荒野でのサバイバル、水中での魚捕り、寿司店経営と島での農作業、海湾サーキットのカートレース、ペリカンとの海岸サイクリング、卓上玩具の 3D ゲーム化、3D の室内装飾、そして Orbital Garden。作品名をクリックすると、ブラウザーで直接遊べます。
 
-一覧更新日：**2026-10-23**。モデルの利用情報は作者または投稿者の説明に基づき、未確認の内容は各項目に明記しています。この日付は一覧の更新日であり、全作品を再度プレイテストした日ではありません。
+一覧更新日：**2026-12-13**。モデルの利用情報は作者または投稿者の説明に基づき、未確認の内容は各項目に明記しています。この日付は一覧の更新日であり、全作品を再度プレイテストした日ではありません。
 
 - **遊びたい方：** 下のジャンルから気になる作品を探してください。
 - **ゲームを作った方：** [作品を投稿](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/new?template=submit-game.yml)し、ブラウザーで直接遊べる URL、実際のゲーム画面のスクリーンショット、GPT-6 Astra の使い方の説明を添えてください。
@@ -469,6 +469,13 @@
 ### RPG・アドベンチャー
 
 ロールプレイング、探索、物語を楽しむ冒険、インタラクティブなストーリー。
+
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — 絵の端まで歩くと、次の一枚へ。ゴッホの村をランタン片手に歩き、モネの睡蓮の間を舟で進み、白い鶴に乗って山々を越えながら、13枚の名画を旅します。
+  - 作者: [summerness](https://github.com/summerness)
+  - 対応環境: WebGL 2 対応のブラウザーで無料で遊べます。PC ではログインやインストールなしで WASD キーで移動できることを確認しました。作者によるとスマートフォンのタッチ操作にも対応していますが、こちらは未検証です。
+  - GPT-6 Astra: [作者の説明](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — 作者は Codex で Astra を使って Three.js で 3D シーンを作り、白い鶴が飛ぶ様子や大波が砕ける動き、絵から絵への移り変わりを表現し、音楽と環境音をミックスしました。
+  - 開発資料: [ソースコード](https://github.com/summerness/explore_painting) · [録音のクレジット](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [プレイ記録とスクリーンショットの出典（英語）](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - プレビュー: ![『星月夜』の村へ続く小道を、ランタンを手に歩く旅人。](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — Cedar Houseを探索し、住人と会話して密室殺人の謎を解く短編2.5D探偵アドベンチャー。
   - 作者: [Nikhil Desai](https://x.com/NikhilDesai_007)

@@ -4,7 +4,7 @@
 
 # Awesome GPT-6 Astra
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 105](https://img.shields.io/badge/Cases-105-58a6ff?style=flat-square)](https://astragames.aigccreative.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 106](https://img.shields.io/badge/Cases-106-58a6ff?style=flat-square)](https://astragames.aigccreative.com/)
 
 **Uma coleção de jogos interessantes feitos com GPT-6 Astra.**
 
@@ -22,9 +22,9 @@ Esta página é uma tradução do [README em inglês](README.md). Consulte o ori
 
 ## Comece por aqui
 
-Explore **105 jogos e projetos interativos**: estratégia territorial dos Três Reinos, quebra-cabeças de madeira com encaixes e peças deslizantes, fusão de frutas deformáveis, 2048 de construção de cidades com geração procedural, voo com um toque, combates em tapete mágico, um jogo de tiro com chuva de balas e cinco fases, defesa de uma ilha com uma rede elétrica, sobrevivência na natureza, pesca submarina, gestão de um restaurante de sushi e cultivo em uma ilha, corridas de kart no Bay Circuit, ciclismo pela costa com um pelicano, brinquedos de mesa adaptados para 3D, decoração de casas em 3D e Orbital Garden. Clique em um título para jogar diretamente no navegador.
+Explore **106 jogos e projetos interativos**: estratégia territorial dos Três Reinos, quebra-cabeças de madeira com encaixes e peças deslizantes, fusão de frutas deformáveis, 2048 de construção de cidades com geração procedural, voo com um toque, combates em tapete mágico, um jogo de tiro com chuva de balas e cinco fases, defesa de uma ilha com uma rede elétrica, sobrevivência na natureza, pesca submarina, gestão de um restaurante de sushi e cultivo em uma ilha, corridas de kart no Bay Circuit, ciclismo pela costa com um pelicano, brinquedos de mesa adaptados para 3D, decoração de casas em 3D e Orbital Garden. Clique em um título para jogar diretamente no navegador.
 
-Catálogo atualizado: **2026-10-23**. O uso do modelo é informado com base nas declarações dos criadores ou responsáveis pelas submissões; detalhes não confirmados são sinalizados em cada entrada. Esta data registra a manutenção do catálogo, não um novo teste de todos os jogos.
+Catálogo atualizado: **2026-12-13**. O uso do modelo é informado com base nas declarações dos criadores ou responsáveis pelas submissões; detalhes não confirmados são sinalizados em cada entrada. Esta data registra a manutenção do catálogo, não um novo teste de todos os jogos.
 
 - **Procurando algo para jogar?** Explore os gêneros abaixo.
 - **Criou um jogo?** [Envie seu projeto](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/new?template=submit-game.yml) com um link direto para jogar no navegador, uma captura de tela do jogo e uma descrição de como você usou GPT-6 Astra.
@@ -469,6 +469,13 @@ Defesa de torres, cartas estratégicas, gerenciamento, construção e simulaçã
 ### RPG e aventura
 
 RPG, exploração, aventuras narrativas e histórias interativas.
+
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Ao chegar à borda de cada um dos 13 quadros, você entra no próximo. Caminhe com uma lanterna pela vila de Van Gogh, reme entre os nenúfares de Monet e sobrevoe as montanhas nas costas de um grou branco.
+  - Criador: [summerness](https://github.com/summerness)
+  - Plataforma: Grátis em navegadores com suporte a WebGL 2. No computador, conseguimos jogar com as teclas WASD sem fazer login nem instalar nada. Não testamos os controles por toque no celular descritos pelo criador.
+  - GPT-6 Astra: [Relato do criador](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — O criador usou o Astra no Codex para criar as cenas 3D com Three.js, animar o voo do grou e a quebra da onda, controlar as transições entre quadros e mixar a música com os sons do ambiente.
+  - Recursos: [Código-fonte](https://github.com/summerness/explore_painting) · [Créditos das gravações](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [Teste do jogo e créditos da captura de tela (em inglês)](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - Prévia: ![Em A Noite Estrelada, de Van Gogh, um viajante com uma lanterna segue pela estrada rumo ao vilarejo.](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — Explore Cedar House, converse com desconhecidos e resolva um assassinato em um quarto trancado nesta curta aventura policial 2.5D.
   - Criador: [Nikhil Desai](https://x.com/NikhilDesai_007)

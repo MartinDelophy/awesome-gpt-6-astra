@@ -4,7 +4,7 @@
 
 # Awesome GPT-6 Astra
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 105](https://img.shields.io/badge/Cases-105-58a6ff?style=flat-square)](https://astragames.aigccreative.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 106](https://img.shields.io/badge/Cases-106-58a6ff?style=flat-square)](https://astragames.aigccreative.com/)
 
 **GPT-6 Astra로 만든 흥미로운 게임을 모았습니다.**
 
@@ -22,9 +22,9 @@
 
 ## 여기서 시작하기
 
-현재 **게임 및 인터랙티브 작품 103개**를 소개합니다. 삼국지 영토 전략, 나무 결합 퍼즐과 슬라이딩 퍼즐, 부드러운 과일 합치기, 절차적 도시 건설 2048, 원버튼 비행, 마법 양탄자 전투, 5개 스테이지의 탄막 슈팅, 섬의 전력망을 이용한 타워 디펜스, 야생 생존, 수중 낚시와 초밥집 경영 및 섬 농사, 베이 서킷 카트 레이싱, 펠리컨과 함께하는 해안 자전거 달리기, 탁상 장난감을 옮긴 3D 게임, 3D 집 꾸미기, 그리고 Orbital Garden을 만나 보세요. 작품명을 누르면 브라우저에서 바로 플레이할 수 있습니다.
+현재 **게임 및 인터랙티브 작품 106개**를 소개합니다. 삼국지 영토 전략, 나무 결합 퍼즐과 슬라이딩 퍼즐, 부드러운 과일 합치기, 절차적 도시 건설 2048, 원버튼 비행, 마법 양탄자 전투, 5개 스테이지의 탄막 슈팅, 섬의 전력망을 이용한 타워 디펜스, 야생 생존, 수중 낚시와 초밥집 경영 및 섬 농사, 베이 서킷 카트 레이싱, 펠리컨과 함께하는 해안 자전거 달리기, 탁상 장난감을 옮긴 3D 게임, 3D 집 꾸미기, 그리고 Orbital Garden을 만나 보세요. 작품명을 누르면 브라우저에서 바로 플레이할 수 있습니다.
 
-목록 업데이트: **2026-10-23**. 모델 사용 정보는 제작자 또는 제출자의 설명을 바탕으로 하며, 미확인 내용은 각 항목에 표시합니다. 이 날짜는 목록 관리 날짜이며 모든 게임을 다시 플레이 테스트한 날짜가 아닙니다.
+목록 업데이트: **2026-12-13**. 모델 사용 정보는 제작자 또는 제출자의 설명을 바탕으로 하며, 미확인 내용은 각 항목에 표시합니다. 이 날짜는 목록 관리 날짜이며 모든 게임을 다시 플레이 테스트한 날짜가 아닙니다.
 
 - **할 게임을 찾고 있나요?** 아래 장르에서 마음에 드는 작품을 찾아보세요.
 - **게임을 만들었나요?** [프로젝트를 제출](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/new?template=submit-game.yml)할 때 브라우저에서 바로 플레이할 수 있는 링크, 실제 게임 화면, GPT-6 Astra를 어떻게 활용했는지에 대한 설명을 첨부해 주세요.
@@ -469,6 +469,13 @@
 ### RPG 및 어드벤처
 
 롤플레잉, 탐험, 서사 중심의 모험, 인터랙티브 스토리를 다룹니다.
+
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — 그림 가장자리까지 걸어가면 다음 그림으로 넘어갑니다. 등불을 들고 고흐의 마을을 걷고, 모네의 수련 사이로 노를 젓고, 흰 학을 타고 산을 넘으며 명화 13점을 여행해 보세요.
+  - 제작자: [summerness](https://github.com/summerness)
+  - 플랫폼: 제작자에 따르면 WebGL 2를 지원하는 브라우저에서 무료로 플레이할 수 있으며 모바일 터치 조작도 지원합니다. PC에서는 로그인이나 설치 없이 WASD 키로 이동할 수 있음을 확인했습니다. 모바일에서는 테스트하지 않았습니다.
+  - GPT-6 Astra: [제작자 설명](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — 제작자는 Codex에서 Astra의 도움을 받아 Three.js로 3D 장면을 만들고, 흰 학이 날아오르고 큰 파도가 부서지는 모습과 그림 간 전환을 구현했으며, 배경 음악과 환경음을 믹싱했습니다.
+  - 개발 자료: [소스 코드](https://github.com/summerness/explore_painting) · [녹음 크레딧](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [플레이 확인 기록 및 스크린샷 출처(영어)](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - 미리보기: ![《별이 빛나는 밤》 속 마을로 이어지는 오솔길을 등불을 들고 걷는 여행자.](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — Cedar House를 탐험하고 사람들과 대화하며 밀실 살인 사건을 해결하는 짧은 2.5D 탐정 모험입니다.
   - 제작자: [Nikhil Desai](https://x.com/NikhilDesai_007)
