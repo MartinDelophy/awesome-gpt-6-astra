@@ -11,7 +11,7 @@ test('Pages loads its built assets from the project directory, without server ro
   const assets = [...read('index.html').matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]);
   const entry = assets.find(path => path.endsWith('.js'));
   assert.ok(entry);
-  for (const path of assets.filter(path => !path.startsWith('https://'))) {
+  for (const path of assets) {
     assert.ok(path.startsWith('./'), path);
     assert.ok(statSync(new URL(path, output)).isFile());
   }
@@ -23,12 +23,16 @@ test('Pages publishes the full catalog, translations and current fallback', () =
   const works = parseCatalogMarkdown(readFileSync(new URL('../../README.md', import.meta.url), 'utf8'));
   const zh = parseCatalogMarkdown(readFileSync(new URL('../../README.zh-CN.md', import.meta.url), 'utf8'));
   const translations = new Map(zh.filter(w => w.demoUrl).map(w => [w.demoUrl, w]));
+  const byId = new Map(zh.map(w => [w.id, w]));
   assert.deepEqual(catalog.works.map(w => w.id), works.map(w => w.id));
   assert.deepEqual(JSON.parse(read('data/catalog-fallback.json')), catalog);
   assert.equal(catalog.source.stale, false);
   for (const [i, work] of catalog.works.entries()) {
     assert.equal(work.demoUrl, works[i].demoUrl);
-    if (translations.has(work.demoUrl)) assert.equal(work.zh.description, translations.get(work.demoUrl).description);
+    const expected = translations.get(works[i].demoUrl) ?? byId.get(works[i].id);
+    assert.deepEqual(work.zh, expected && {
+      name: expected.name, description: expected.description, sourceCategory: expected.sourceCategory,
+    }, work.name);
     if (works[i].imageUrl?.startsWith('https://raw.githubusercontent.com/' + catalog.source.repository + '/main/assets/screenshots/')) {
       assert.match(work.imageUrl, /^\.\/previews\/[a-f0-9]+\.(jpe?g|png|webp)$/);
       assert.ok(statSync(new URL(work.imageUrl, output)).size > 0);

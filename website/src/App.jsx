@@ -27,7 +27,7 @@ const copy = {
     aboutTitle:'关于这个作品集', aboutBody:'Astra 是一份由社区维护的作品集，收录用 GPT-6 Astra 构建的游戏、网站、应用、工具与交互实验。',
     sourceTitle:'来自开源，保持更新', sourceBody:PAGES ? 'GitHub Pages 在仓库目录更新后自动发布新版。页面每 5 分钟检查一次新目录。' : '作品直接同步自上游开源仓库。上游新增、修改或移除作品后，网站会在后续自动检查中更新；无需手动编辑官网或重新部署。',
     note:'社区项目，与 OpenAI 无隶属关系。模型参与情况以原作者说明为准，作品的权利与许可归原作者。',
-    author:'创作者', category:'分类', close:'关闭', openMenu:'打开导航', lastChecked:'上次成功检查', justNow:'刚刚',
+    author:'创作者', category:'分类', close:'关闭', openMenu:'打开导航', lastChecked:PAGES ? '目录生成时间' : '上次成功检查', justNow:'刚刚',
     minutes:n=>`${n} 分钟前`, noData:'暂时无法获取作品目录', noDataHint:'请稍后重试，也可以直接查看上游开源目录。',
     outOf:(n,total)=>`显示 ${n} / ${total} 件作品`,
   },
@@ -43,7 +43,7 @@ const copy = {
     aboutTitle:'About this collection', aboutBody:'Astra is a community-curated collection of games, websites, apps, tools, and interactive experiments built with GPT-6 Astra.',
     sourceTitle:'Open source. Always evolving.', sourceBody:PAGES ? 'GitHub Pages publishes a new catalog when the repository changes. This page checks for updates every five minutes.' : 'Works are read directly from the upstream repository. Additions, edits, and removals appear on subsequent automatic checks, without manual website updates or redeployments.',
     note:'A community project, not affiliated with OpenAI. Model involvement is based on creator disclosures. Each work retains its original ownership and license.',
-    author:'Creator', category:'Category', close:'Close', openMenu:'Open navigation', lastChecked:'Last successful check', justNow:'just now',
+    author:'Creator', category:'Category', close:'Close', openMenu:'Open navigation', lastChecked:PAGES ? 'Catalog built' : 'Last successful check', justNow:'just now',
     minutes:n=>`${n} min ago`, noData:'The collection is temporarily unavailable', noDataHint:'Please try again shortly, or browse the upstream repository.',
     outOf:(n,total)=>`Showing ${n} of ${total} works`,
   },
@@ -63,7 +63,6 @@ function useCatalog() {
       const data=await fetchCatalogJson(CATALOG,{signal:controller.signal});
       if(!validCatalog(data)||data.source.status==='unavailable')throw new Error('invalid-catalog');
       if(mounted.current){
-        if (PAGES) data.source.lastSuccessfulAt = new Date().toISOString();
         setCatalog(current=>data.source.stale&&current?.source?.lastSuccessfulAt>data.source.lastSuccessfulAt?{...current,source:{...current.source,stale:true}}:data);
         setError(Boolean(data.source.stale));
         if(!data.source.stale)try{localStorage.setItem(STORAGE,JSON.stringify(data));}catch{}
