@@ -21,7 +21,8 @@ function publishImage(bytes, extension) {
   return './' + target;
 }
 
-async function cover(url) {
+async function cover(work) {
+  const url = work.imageUrl;
   // External previews stay on their original hosts. Never fetch contributor URLs in CI.
   if (!url?.startsWith(upstream)) {
     const imageUrl = url?.startsWith('https://') ? url : null;
@@ -42,8 +43,15 @@ async function cover(url) {
   } catch (cause) {
     throw new Error(`Cannot generate a thumbnail for ${url}`, { cause });
   }
+  const { width, height } = (await sharp(bytes).metadata()).autoOrient;
+  const gallery = await sharp(bytes).autoOrient()
+    .resize(1080, 1080, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 90, smartSubsample: true })
+    .toBuffer();
   return {
+    aspectRatio: width / height,
     imageUrl: publishImage(bytes, extension.toLowerCase()),
+    galleryUrl: publishImage(gallery, 'webp'),
     thumbnailUrl: publishImage(thumbnail, 'webp'),
   };
 }
@@ -61,7 +69,7 @@ for (const work of english) {
   const zh = translation && {
     name: translation.name, description: translation.description, sourceCategory: translation.sourceCategory,
   };
-  works.push({ ...work, zh, ...await cover(work.imageUrl) });
+  works.push({ ...work, zh, ...await cover(work) });
 }
 if (!works.length) throw new Error('Refusing to publish an empty catalogue');
 const checkedAt = new Date().toISOString();

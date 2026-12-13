@@ -1,7 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { Cursor, HandPalm, Pause, Play } from '@phosphor-icons/react';
 import {
-  cropFor,
   measureSheet,
   orderCovers,
   rowStride,
@@ -23,8 +22,8 @@ function EdgeFilters() {
       <defs>
         {[-1, 1].map((side) => (
           <filter id={side < 0 ? 'lens-left' : 'lens-right'} key={side} colorInterpolationFilters="sRGB">
-            <feOffset in="SourceGraphic" dx={side * 2.4} result="redShift" />
-            <feOffset in="SourceGraphic" dx={-side * 2.4} result="blueShift" />
+            <feOffset in="SourceGraphic" dx={side * 1.2} result="redShift" />
+            <feOffset in="SourceGraphic" dx={-side * 1.2} result="blueShift" />
             <feColorMatrix in="redShift" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
             <feColorMatrix
               in="SourceGraphic"
@@ -38,7 +37,7 @@ function EdgeFilters() {
             />
             <feBlend in="red" in2="green" mode="screen" result="rg" />
             <feBlend in="rg" in2="blue" mode="screen" />
-            <feGaussianBlur stdDeviation="1.6 .45" />
+            <feGaussianBlur stdDeviation=".6 .2" />
           </filter>
         ))}
       </defs>
@@ -60,9 +59,9 @@ export default function Gallery({
   const sequence = useMemo(() => orderCovers(works), [works]);
   const count = sequence.length;
   const stride = rowStride(count);
-  // At most twelve rows are mounted, including a buffer on both edges. Reuse
+  // At most sixteen rows are mounted, including a buffer on both edges. Reuse
   // the catalog cyclically if a small fallback snapshot cannot fill the wall.
-  const size = count * Math.ceil((stride * 12) / count);
+  const size = count * Math.ceil((stride * 16) / count);
   const stage = useRef(null),
     position = useRef(null),
     tip = useRef(null),
@@ -71,6 +70,16 @@ export default function Gallery({
   useLayoutEffect(() => {
     const surface = stage.current;
     const cards = [...surface.children];
+    const dimensions = sequence.map(({ aspectRatio }) => ({ aspectRatio }));
+    function measure(img) {
+      if (!img?.naturalHeight || !img.naturalWidth) return;
+      const item = dimensions[cards.indexOf(img.parentElement) % count];
+      if (item && !item.aspectRatio) {
+        item.aspectRatio = img.naturalWidth / img.naturalHeight;
+        return true;
+      }
+    }
+    for (const card of cards) measure(card.firstElementChild);
     const pointer = cursor.current,
       title = tip.current;
     const camera = travel.current;
@@ -92,8 +101,6 @@ export default function Gallery({
 
     function resize() {
       layout = measureSheet(surface.clientWidth, surface.clientHeight);
-      surface.style.setProperty('--w', layout.w + 'px');
-      surface.style.setProperty('--h', layout.h + 'px');
       invalidate();
     }
     function clearHover() {
@@ -120,15 +127,23 @@ export default function Gallery({
         slider.value = row === 0 && slider.valueAsNumber === count ? count : row.toFixed(2);
       }
       const next = new Set();
-      for (const { index, x, y, focusable } of visibleTiles(layout, camera, stride, size)) {
+      for (const { index, x, y, w, h, focusable } of visibleTiles(
+        layout,
+        camera,
+        stride,
+        size,
+        dimensions,
+      )) {
         const card = cards[index];
         next.add(card);
+        if (card.style.getPropertyValue('--w') !== w + 'px') card.style.setProperty('--w', w + 'px');
+        if (card.style.getPropertyValue('--h') !== h + 'px') card.style.setProperty('--h', h + 'px');
         if (card.hidden) card.hidden = false;
         const img = card.firstElementChild;
         if (img.dataset.src && !img.hasAttribute('src')) img.src = img.dataset.src;
         const edge = Math.abs(x) > layout.width * 0.32 ? (x < 0 ? 'left' : 'right') : '';
         if (card.dataset.edge !== edge) card.dataset.edge = edge;
-        card.style.transform = 'matrix3d(' + tileMatrix(layout, x, y).join(',') + ')';
+        card.style.transform = 'matrix3d(' + tileMatrix({ ...layout, w, h }, x, y).join(',') + ')';
         const tab = focusable ? 0 : -1;
         if (card.tabIndex !== tab) card.tabIndex = tab;
       }
@@ -293,6 +308,14 @@ export default function Gallery({
       }
     }
     const listeners = [
+      [
+        surface,
+        'load',
+        (event) => {
+          if (measure(event.target)) draw();
+        },
+        true,
+      ],
       [slider, 'pointerdown', beginSeek],
       [slider, 'input', seek],
       [window, 'blur', up],
@@ -336,7 +359,6 @@ export default function Gallery({
         {Array.from({ length: size }, (_, i) => {
           const index = i % count;
           const work = sequence[index];
-          const crop = cropFor(work);
           return (
             <button
               type="button"
@@ -349,14 +371,7 @@ export default function Gallery({
                 onSelect(index, sequence);
               }}
             >
-              <Cover
-                work={work}
-                staged
-                style={{
-                  objectPosition: crop.x + '% ' + crop.y + '%',
-                  transform: 'scale(' + crop.zoom + ')',
-                }}
-              />
+              <Cover work={work} staged />
             </button>
           );
         })}

@@ -129,7 +129,7 @@ test('wrapping in either direction preserves staggered positions and distinct bu
 
 test('keyboard navigation excludes a tile whose center bends beyond the right edge', () => {
   const layout = measureSheet(1440, 900);
-  const tiles = visibleTiles(layout, { x: 0, y: -0.5 }, rowStride(185), 185);
+  const tiles = visibleTiles(layout, { x: 0.55, y: -0.5 }, rowStride(185), 185);
   const tile = tiles.find((t) => t.index === 3);
   assert.ok(tile.x < layout.width / 2);
   const m = tileMatrix(layout, tile.x, tile.y);
@@ -144,7 +144,7 @@ test('CSS matrices center the opening cover and bend opposite edges symmetricall
   for (const [width, height] of screens) {
     const layout = measureSheet(width, height);
     const { w, h, dx } = layout;
-    assert.ok(Math.abs(w / h - 0.75) < 1e-9);
+    assert.ok(Math.abs(w / h - 0.93 / 0.58) < 1e-9);
     const point = (x, u, v) => {
       const m = tileMatrix(layout, x, 0);
       assert.equal(m.length, 16);
@@ -158,5 +158,19 @@ test('CSS matrices center the opening cover and bend opposite edges symmetricall
     const [right, bottom] = point(dx, w, h);
     assert.ok(left < cx - dx - w / 2 && top < cy - h / 2);
     assert.ok(Math.abs(left + right - width) < 1e-9 && Math.abs(top + bottom - height) < 1e-9);
+  }
+});
+
+test('mixed gallery shapes follow source dimensions and leave space between rows', () => {
+  const works = Array.from({ length: 185 }, (_, i) => ({ aspectRatio: [3840 / 1695, 1, 9 / 16][i % 3] }));
+  for (const [width, height] of screens) {
+    const layout = measureSheet(width, height);
+    const tiles = visibleTiles(layout, { x: 0.25, y: 0.7 }, rowStride(185), 185, works);
+    const bottom = new Map();
+    for (const tile of tiles.sort((a, b) => a.y - b.y)) {
+      assert.ok(Math.abs(tile.w / tile.h - works[tile.index].aspectRatio) < 1e-6);
+      assert.ok(tile.y - tile.h / 2 > (bottom.get(tile.x) ?? -Infinity));
+      bottom.set(tile.x, tile.y + tile.h / 2);
+    }
   }
 });

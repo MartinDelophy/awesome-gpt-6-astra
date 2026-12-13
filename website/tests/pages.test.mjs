@@ -71,3 +71,23 @@ test('Pages preserves full-size covers and emits proportional, content-hashed We
     assert.equal(scaled.height, Math.round(height * factor), work.name);
   }
 });
+
+test('Gallery images preserve the original aspect ratio and use immutable local URLs', async () => {
+  for (const work of catalog.works) {
+    if (!work.imageUrl?.startsWith('./previews/')) {
+      assert.equal(work.galleryUrl, undefined);
+      continue;
+    }
+    const bytes = readFileSync(new URL(work.galleryUrl, output));
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 20);
+    assert.equal(work.galleryUrl, `./previews/${hash}.webp`, work.name);
+    const original = readFileSync(new URL(work.imageUrl, output));
+    const { width, height } = (await sharp(original).metadata()).autoOrient;
+    const scaled = await sharp(bytes).metadata();
+    const factor = Math.min(1, 1080 / Math.max(width, height));
+    assert.equal(work.aspectRatio, width / height);
+    assert.equal(scaled.format, 'webp');
+    assert.ok(Math.abs(scaled.height - height * factor) <= 1, work.name);
+    assert.ok(Math.abs(scaled.width - width * factor) <= 1, work.name);
+  }
+});
