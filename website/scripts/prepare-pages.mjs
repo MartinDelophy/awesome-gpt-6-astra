@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import { parseCatalogMarkdown, README_URL, REFRESH_SECONDS, REPOSITORY } from '../server/catalog.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -13,17 +14,38 @@ mkdirSync(join(output, 'data'), { recursive: true });
 
 // Only publish referenced raster images. A content hash invalidates cached covers
 // when a contributor replaces a screenshot without changing its name.
-function cover(url) {
-  if (!url?.startsWith(upstream)) return url?.startsWith('https://') ? url : null;
+function publishImage(bytes, extension) {
+  const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 20);
+  const target = `previews/${hash}.${extension}`;
+  writeFileSync(join(output, target), bytes);
+  return './' + target;
+}
+
+async function cover(url) {
+  // External previews stay on their original hosts. Never fetch contributor URLs in CI.
+  if (!url?.startsWith(upstream)) {
+    const imageUrl = url?.startsWith('https://') ? url : null;
+    return { imageUrl, thumbnailUrl: imageUrl };
+  }
   const path = decodeURIComponent(new URL(url).pathname.slice(new URL(upstream).pathname.length));
   const extension = path.match(/\.(png|jpe?g|webp)$/i)?.[1];
   const file = realpathSync(join(screenshots, path));
   if (!extension || !file.startsWith(screenshots + sep)) throw new Error(`Invalid cover: ${url}`);
   const bytes = readFileSync(file);
-  const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 20);
-  const target = `previews/${hash}.${extension.toLowerCase()}`;
-  writeFileSync(join(output, target), bytes);
-  return './' + target;
+  let thumbnail;
+  try {
+    thumbnail = await sharp(bytes)
+      .autoOrient()
+      .resize(540, 540, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 76 })
+      .toBuffer();
+  } catch (cause) {
+    throw new Error(`Cannot generate a thumbnail for ${url}`, { cause });
+  }
+  return {
+    imageUrl: publishImage(bytes, extension.toLowerCase()),
+    thumbnailUrl: publishImage(thumbnail, 'webp'),
+  };
 }
 
 const read = name => readFileSync(join(root, name), 'utf8');
@@ -31,14 +53,16 @@ const english = parseCatalogMarkdown(read('README.md'));
 const chinese = parseCatalogMarkdown(read('README.zh-CN.md'), { readmePath: 'README.zh-CN.md' });
 const byUrl = new Map(chinese.filter(w => w.demoUrl).map(w => [w.demoUrl, w]));
 const byId = new Map(chinese.map(w => [w.id, w]));
-const works = english.map(work => {
+// Process one cover at a time to keep memory bounded as the catalog grows.
+const works = [];
+for (const work of english) {
   // Translated names can have different IDs. Keep one canonical order and set of links.
   const translation = byUrl.get(work.demoUrl) ?? byId.get(work.id);
   const zh = translation && {
     name: translation.name, description: translation.description, sourceCategory: translation.sourceCategory,
   };
-  return { ...work, zh, imageUrl: cover(work.imageUrl) };
-});
+  works.push({ ...work, zh, ...await cover(work.imageUrl) });
+}
 if (!works.length) throw new Error('Refusing to publish an empty catalogue');
 const checkedAt = new Date().toISOString();
 const catalog = JSON.stringify({
