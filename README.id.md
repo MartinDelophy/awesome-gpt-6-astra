@@ -4,7 +4,7 @@
 
 # Awesome GPT-6 Astra
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 105](https://img.shields.io/badge/Cases-105-58a6ff?style=flat-square)](https://astragames.aigccreative.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 106](https://img.shields.io/badge/Cases-106-58a6ff?style=flat-square)](https://astragames.aigccreative.com/)
 
 **Kumpulan gim menarik yang dibuat dengan GPT-6 Astra.**
 
@@ -22,9 +22,9 @@ Halaman ini merupakan terjemahan [README bahasa Inggris](README.md). Periksa ver
 
 ## Mulai di sini
 
-Jelajahi **105 gim dan proyek interaktif**: strategi wilayah Tiga Kerajaan, teka-teki kayu yang saling mengunci dan teka-teki balok geser, penggabungan buah yang lentur, 2048 pembangunan kota dengan generasi prosedural, penerbangan satu tombol, pertempuran karpet ajaib, gim tembak-menembak dengan hujan peluru dalam lima level, pertahanan pulau dengan jaringan listrik, bertahan hidup di alam liar, menangkap ikan di bawah air, mengelola restoran sushi, dan bertani di pulau, balapan kart di Bay Circuit, bersepeda di pesisir bersama pelikan, mainan meja yang diadaptasi menjadi gim 3D, dekorasi rumah 3D, serta Orbital Garden. Klik judul untuk langsung bermain di peramban.
+Jelajahi **106 gim dan proyek interaktif**: strategi wilayah Tiga Kerajaan, teka-teki kayu yang saling mengunci dan teka-teki balok geser, penggabungan buah yang lentur, 2048 pembangunan kota dengan generasi prosedural, penerbangan satu tombol, pertempuran karpet ajaib, gim tembak-menembak dengan hujan peluru dalam lima level, pertahanan pulau dengan jaringan listrik, bertahan hidup di alam liar, menangkap ikan di bawah air, mengelola restoran sushi, dan bertani di pulau, balapan kart di Bay Circuit, bersepeda di pesisir bersama pelikan, mainan meja yang diadaptasi menjadi gim 3D, dekorasi rumah 3D, serta Orbital Garden. Klik judul untuk langsung bermain di peramban.
 
-Katalog diperbarui: **2026-10-23**. Informasi penggunaan model berdasarkan pernyataan kreator atau pengirim; detail yang belum dikonfirmasi ditandai pada setiap entri. Tanggal ini menunjukkan pemeliharaan katalog, bukan pengujian ulang seluruh gim.
+Katalog diperbarui: **2026-12-13**. Informasi penggunaan model berdasarkan pernyataan kreator atau pengirim; detail yang belum dikonfirmasi ditandai pada setiap entri. Tanggal ini menunjukkan pemeliharaan katalog, bukan pengujian ulang seluruh gim.
 
 - **Mencari gim untuk dimainkan?** Jelajahi genre di bawah ini.
 - **Sudah membuat gim?** [Ajukan proyek Anda](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/new?template=submit-game.yml) dengan tautan langsung ke gim di peramban, tangkapan layar permainan, dan penjelasan tentang penggunaan GPT-6 Astra.
@@ -469,6 +469,13 @@ Pertahanan menara, kartu strategi, pengelolaan, pembangunan, dan sandbox simulas
 ### RPG dan petualangan
 
 Permainan peran, eksplorasi, petualangan naratif, dan cerita interaktif.
+
+- **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Berjalanlah ke tepi lukisan untuk masuk ke lukisan berikutnya. Jelajahi 13 lukisan terkenal sambil mendayung di antara teratai Monet dan terbang melintasi pegunungan di punggung burung jenjang putih.
+  - Kreator: [summerness](https://github.com/summerness)
+  - Platform: Menurut kreator, gim ini gratis dan bisa dimainkan tanpa login atau instalasi di peramban komputer dan ponsel yang mendukung WebGL 2.
+  - GPT-6 Astra: [Issue #147](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — Kreator menggunakan Astra di Codex untuk membangun adegan 3D dengan Three.js, membuat transisi antarlukisan dan animasi terbang burung jenjang, serta memadukan musik dan suara lingkungan.
+  - Materi pengembangan: [Kode sumber](https://github.com/summerness/explore_painting) · [Sumber tangkapan layar](assets/screenshots/starry-night-stroll/SOURCE.md)
+  - Pratinjau: ![Seorang pengelana membawa lentera di jalan setapak menuju desa dalam lukisan The Starry Night.](assets/screenshots/starry-night-stroll/gameplay.jpg)
 
 - **[The Fourth Knock](https://nikhilsatishdesai.github.io/the-fourth-knock/play/)** — Jelajahi Cedar House, berbicara dengan orang asing dan pecahkan pembunuhan ruang terkunci dalam petualangan detektif 2.5D singkat.
   - Kreator: [Nikhil Desai](https://x.com/NikhilDesai_007)
