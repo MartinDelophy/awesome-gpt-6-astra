@@ -2,7 +2,8 @@
 
 ## User-approved production direction
 
-- Follow the gallery direction documented in [design QA](design-qa.md). Use a warm off-white full-screen perspective gallery with unframed images, a signature wordmark, compact slash navigation, a red active tab and a live frame counter. Scrolling or dragging moves through the works. Keep search and filters available in the catalog view.
+- Keep the owner's second header and footer design from [design QA](design-qa.md). Use the centered italic Astra wordmark, blue active view, live catalog count, four speed buttons and a draggable position scale. Default to English and keep the Chinese switch and explicit language links.
+- Keep the warm paper background, staggered portrait covers on a two-dimensional curved sheet and a full-screen viewer with a small tilted label and neighboring previews. Preserve panning, pause, reduced motion and the searchable catalog.
 - This is a showcase for every kind of GPT-6 Astra work, not only games. Render only real entries from the upstream catalog; never ship the mockup's example projects.
 - Production is the [GitHub Pages project site](https://martindelophy.github.io/awesome-gpt-6-astra/). Keep all static assets and catalog URLs relative to the project directory. Leave custom domains and DNS unchanged.
 - The Pages workflow publishes the repository's README catalog on updates to main. Run `npm run build:pages` in `website` to generate and verify the static site. Keep the five-minute client refresh and the live upstream API for server-backed builds.

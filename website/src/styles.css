@@ -1,31 +1,19 @@
-@font-face {
-  font-family: Plex;
-  src: url('./fonts/ibm-plex-mono.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: Signature;
-  src: url('./fonts/oooh-baby.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
 :root {
-  --paper: #ebe9e5;
-  --ink: #1c1a18;
-  --accent: #d3422a;
-  --muted: #686560;
-  --line: #c9c6c0;
-  --gutter: clamp(22px, 2.4vw, 68px);
-  --edge: clamp(24px, 4.7vh, 72px);
-  --ui: clamp(15px, 1.18vw, 22px);
-  /* Prefer installed CJK families so the gallery needs no remote font service. */
-  font: 400 var(--ui)/1.4 Plex, 'SFMono-Regular', Consolas, 'PingFang SC', 'Microsoft Yahei', 'Noto Sans CJK SC', 'Noto Sans SC', monospace;
-  letter-spacing: -.04em;
+  --paper: #f3f1ed;
+  --ink: #191b17;
+  --muted: #6d7067;
+  --accent: #2045ef;
+  --line: #cccac3;
+  --bar: clamp(50px, 7.8svh, 88px);
+  --foot: clamp(64px, 9.8svh, 126px);
+  --gutter: clamp(18px, 2.45vw, 62px);
+  --edge: var(--bar);
+  --margin: max(12px, 2.16vw);
+  font: 400 clamp(15px, 1.18vw, 21px)/1.4 Arial, 'Helvetica Neue', 'PingFang SC', 'Microsoft Yahei', 'Noto Sans CJK SC', sans-serif;
+  letter-spacing: -.022em;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 * {box-sizing: border-box}
 body,h1,h2,p {margin: 0}
@@ -34,69 +22,162 @@ button,input,select {padding: 0; background: none; border: 0}
 button,select {cursor: pointer}
 a {text-decoration: none}
 svg {vertical-align: middle; flex-shrink: 0}
-:focus-visible {outline: 2px solid var(--accent); outline-offset: 4px}
+:focus-visible {outline: 2px solid var(--accent); outline-offset: 3px}
 button:disabled {cursor: wait; opacity: .55}
 [hidden] {display: none !important}
 ::selection {color: white; background: var(--accent)}
 body:has(dialog[open]), body:has(.gallery-mode) {overflow: hidden; overscroll-behavior: none}
 .masthead {
-  position: absolute; top: var(--edge); left: var(--gutter); right: var(--gutter);
-  display: flex; justify-content: space-between; align-items: center; z-index: 100;
-  pointer-events: none;
+  position: absolute; inset: 0 0 auto; z-index: 5; height: var(--bar);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: env(safe-area-inset-top) var(--margin) 0;
+  font-size: clamp(14px, 1.4vw, 24px); font-weight: 700; line-height: 1;
+  white-space: nowrap;
 }
-.wordmark {
-  font: 400 2.76rem/.84 Signature,cursive; letter-spacing: -.071em;
-  transform: rotate(-5deg); transform-origin: center;
-  position: relative; pointer-events: auto;
+.masthead :is(nav,button,a,.utilities) {display: flex; align-items: center}
+.masthead nav {gap: .7em}
+.masthead nav button {
+  padding: 0 .68em; height: 1.8em; border-radius: .35em; gap: .42em;
+  min-height: 34px; transition: color .14s, background-color .14s;
 }
-.wordmark svg {position: absolute; top: 0; left: 105%; font-size: .34em}
-.masthead nav {display: flex; align-items: center; gap: .52rem; margin-right: -.78rem; pointer-events: auto}
-.masthead nav > * {display: block; padding: .39rem .78rem .42rem; line-height: 1.25; transition: background-color 140ms,color 140ms}
-.masthead nav > *:not([aria-current]):is(:hover,:focus-visible) {color: white; background: var(--ink)}
-.masthead nav [aria-current], .primary {background: var(--accent); color: white}
-.masthead nav [aria-current]:hover {background: #b73722}
-.gallery-mode .wordmark, .gallery-mode nav > :not([aria-current],:hover,:focus-visible), .readout, .flight-tools {
-  text-shadow: 0 0 3px var(--paper), 0 0 7px var(--paper), 0 0 10px var(--paper);
+.masthead nav button[aria-current], .primary, .playback {background: var(--accent); color: white}
+.masthead nav svg, .locale svg {font-size: 1.28em}
+.masthead nav sup {align-self: flex-start; line-height: 1; font-size: .72em; margin: .16em 0 0 -.42em}
+.wordmark {justify-content: center; width: min(25vw, 48svh, 480px); min-height: 36px}
+.wordmark img {display: block; width: 100%; height: auto}
+.utilities {justify-self: end; gap: 1.55em}
+.utilities > * {min-height: 36px}
+.utilities a svg {margin-left: .08em}
+.locale {gap: .28em; padding-left: 1.32em; border-left: 1px solid #a09f9b}
+.gallery-mode {position:fixed; inset:0; overflow:hidden}
+.gallery,.stage,.lens {position:absolute; inset:var(--bar) 0 var(--foot)}
+.stage,.lens {inset:0; overflow:clip}
+.stage {user-select:none; -webkit-user-select:none; touch-action:none; cursor:grab; contain:strict}
+.stage:active {cursor:grabbing}
+.lens-filters {position:absolute; pointer-events:none}
+.lens {
+  pointer-events:none; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  mask-image:linear-gradient(to right,#000,transparent 16%,transparent 84%,#000);
 }
-.gallery-mode .wordmark svg, .transport svg {filter: drop-shadow(0 0 2px var(--paper))}
-.transport:is(:hover,:focus-visible) svg {filter: none}
-.gallery-mode,.flight {position: fixed; inset: 0; overflow: hidden}
-.stage {
-  position: absolute; inset: 2.65% 0 2.85%; isolation: isolate; overflow: clip;
-  touch-action: none; user-select: none; -webkit-user-select: none;
-  cursor: grab; contain: strict;
-}
-.stage:active {cursor: grabbing}
 .frame {
-  position: absolute; left: 0; top: 0; width: 300px; opacity: 0; display: grid;
-  place-items: center; transform-origin: 0 0; overflow: hidden; background: #ddd9d1;
-  will-change: transform,opacity; contain: layout paint; text-align: center;
-  touch-action: none;
+  display:grid; place-items:center; position:absolute; left:0; top:0;
+  width:var(--w); height:var(--h); overflow:hidden; transform-origin:0 0;
+  background:#e4e2db; border-radius:calc(var(--w)*.085);
+  will-change:transform; user-select:none; touch-action:none;
 }
 .frame > *, .tile-picture > * {pointer-events: none}
-.frame span,.tile-picture span {font-size: 1.1rem; line-height: 1.35; padding: 1em; overflow-wrap: anywhere}
+.frame span,.tile-picture span {font-size: .88rem; line-height: 1.35; padding: .6em; overflow-wrap: anywhere}
 .frame img,.tile-picture img {
-  position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover;
-  user-select: none; -webkit-user-drag: none;
+  position:absolute; width:100%; height:100%; inset:0; object-fit:cover;
+  user-select:none; -webkit-user-drag:none;
 }
-.frame img[src]:not([hidden]) + span,.tile-picture img:not([hidden]) + span {visibility: hidden}
-.frame:focus-visible {outline-width: 5px; outline-offset: -5px; z-index: 80 !important}
-.frame-tip {
-  position: fixed; z-index: 105; left: 0; top: 0; pointer-events: none;
-  padding: .46em .65em; font-size: .91rem; color: white; background: #191816;
-  white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis;
+.frame img[src]:not([hidden]) + span,.tile-picture img:not([hidden]) + span {visibility:hidden}
+.frame:focus-visible {outline: 3px solid white; outline-offset:-5px; box-shadow:0 0 0 3px var(--accent)}
+@media (min-width: 760px) {
+  .frame[data-edge="left"] img {filter:url(#lens-left)}
+  .frame[data-edge="right"] img {filter:url(#lens-right)}
 }
-.readout,.flight-tools {
-  position: absolute; bottom: calc(var(--edge) + .05rem); z-index: 90; font-size: .89rem;
-  line-height: 1.48; font-variant-numeric: tabular-nums; pointer-events: none;
+@media (hover:hover) and (pointer:fine) {
+  .stage:has(~ .ring:not([hidden])),.stage:has(~ .ring:not([hidden])) .frame {cursor:none}
 }
-.readout {right: calc(var(--gutter) * .64); text-align: right}
-.readout div + div,.hint {color: var(--muted)}
-.flight-tools {left: var(--gutter); display: flex; align-items: center; gap: .45rem; margin-left: -.5rem}
-.flight-tools button,.locale {pointer-events: auto; font-size: .86rem; padding: .41rem .5rem}
-.transport {display: inline-grid; place-items: center}
-.transport svg {font-size: .94rem}
-.hint {margin-left: .32rem; font-size: .83rem}
+.work-label,.ring {position:fixed; pointer-events:none; color:white; mix-blend-mode:difference; text-transform:uppercase; font-weight:700}
+.work-label {
+  top:50%; left:50%; transform:translate(-50%,-50%); max-width:85%;
+  font-size:clamp(18px,1.72vw,40px); line-height:1.1; text-align:center;
+  overflow-wrap:anywhere; letter-spacing:-.045em;
+}
+.work-label::before {content:'○—'; font-weight:400; margin-right:.35em; letter-spacing:-.13em}
+.ring {left:0; top:0; font-size:clamp(11px,.86vw,18px); letter-spacing:.02em}
+.ring span {
+  position:absolute; top:0; left:0; transform:translate(-50%,-50%); display:grid; place-items:center;
+  width:clamp(70px,7.35vw,152px); aspect-ratio:1; border:1.5px solid; border-radius:50%; transition:width .2s;
+}
+.ring[data-mode="open"] span::before {content:attr(data-open)}
+.ring[data-mode="drag"] span {width:clamp(52px,5.5vw,112px)}
+.ring[data-mode="drag"] span::before {content:attr(data-drag)}
+.gallery-foot {
+  position:absolute; top:100%; width:100%; height:var(--foot);
+  display: grid; grid-template-columns:auto 1fr auto; gap:2.24vw; align-items:center;
+  padding: 0 var(--margin) calc(.8svh + env(safe-area-inset-bottom));
+  font-size: clamp(14px, 1.24vw, 22px); font-weight:700; white-space:nowrap;
+}
+.transport,.speeds,.tour-hints,.tour-hints span {display:flex; align-items:center}
+.transport {gap: 1.1em}
+.playback {display:grid; place-items:center; width: max(36px,2.25em); aspect-ratio:1; border-radius:50%}
+.playback svg {font-size:1.15em}
+.speeds button {min-width: max(42px,2.8em); height: max(42px,2.35em)}
+.speeds [aria-pressed="true"] {
+  color:var(--accent); text-decoration: underline .18em; text-underline-offset: .37em;
+}
+.ruler {position: relative; display: grid; align-items: center; min-width: 0}
+.ruler input {
+  appearance:none; width:100%; min-width:0; height:42px; border-radius:0; margin:0;
+  cursor:ew-resize; z-index:1; touch-action:pan-y;
+}
+.ruler input::-webkit-slider-thumb {
+  appearance:none; width:3px; height:1.82em; border:none; border-radius:0; background:var(--accent);
+}
+.ruler input::-moz-range-thumb {
+  width:3px; height:1.82em; border:none; border-radius:0; background:var(--accent);
+}
+.ruler datalist {
+  position:absolute; inset:0 1px; display:flex; justify-content:space-between; align-items:center; pointer-events:none;
+}
+.ruler option {min-height:0; padding:0; height:.46em; border-left:1px solid #a7a6a2}
+.ruler option:nth-child(5n+1) {height:1.25em; border-color:#898985}
+.tour-hints {gap: 1.55em}
+.tour-hints span {gap: .55em}
+.tour-hints svg {font-size: 1.53em}
+@media(max-width:960px) {
+  .masthead nav {gap:.32em}
+  .utilities {gap:1em}
+  .locale {padding-left:1em}
+  .transport {gap:.6em}
+  .tour-hints {gap:1em}
+}
+@media(min-width:651px) and (max-width:960px) {
+  .ruler option:not(:nth-child(3n+1)) {display:none}
+}
+@media(max-width:760px) {
+  .masthead nav button {padding: 0 .46em; gap:.24em}
+  .masthead nav sup {margin-left:-.14em}
+  .tour-hints {display:none}
+  .gallery-foot {grid-template-columns:auto 1fr}
+  .lens {mask-image:linear-gradient(to right,#0008,transparent 9%,transparent 91%,#0008)}
+  .frame span {font-size:.7rem}
+}
+@media(max-width:650px) {
+  :root {--bar:calc(88px + env(safe-area-inset-top)); --foot:calc(62px + env(safe-area-inset-bottom))}
+  .masthead {
+    grid-template-columns: auto auto; grid-template-rows: 1fr 1fr;
+    font-size:clamp(12px,3.35vw,15px); padding-bottom:5px;
+  }
+  .masthead nav button {min-height:30px}
+  .wordmark {grid-area:1 / 1 / 2 / -1; justify-self:center; width:clamp(176px, 52vw, 236px)}
+  .gallery-foot {padding-bottom:env(safe-area-inset-bottom); gap:3vw}
+  .ruler option:not(:nth-child(5n+1)) {display:none}
+  .ruler option:nth-child(10n+1) {height:.58em}
+  .speeds button {min-width:40px; height:44px}
+}
+@media(max-width:455px) {
+  .transport > span, .utilities .locale svg, .utilities a svg {display:none}
+  .locale {padding-left:.78em}
+  .utilities {gap:.85em}
+  .gallery-foot {gap: 1vw}
+}
+@media(max-width:365px) {
+  .masthead nav svg {display:none}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  :root {--bar:46px; --foot:48px}
+  .gallery-foot {padding-bottom:0}
+  .masthead {grid-template-columns:1fr auto 1fr; grid-template-rows:1fr; padding-bottom:0; font-size:12px}
+  .wordmark {grid-area:auto; width:23vw}
+  .masthead nav button {min-height:32px}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:650px) {
+  .masthead nav svg, .utilities svg {display:none}
+}
 .offline {position: fixed; z-index: 102; left: 50%; top: 10%; transform: translateX(-50%); background: var(--ink); color: white; padding: 8px; font-size: .8rem}
 .fallback {text-align: center; padding: 20vh 1rem}
 .gallery-mode .fallback {padding-top: 45vh}
@@ -104,7 +185,6 @@ body:has(dialog[open]), body:has(.gallery-mode) {overflow: hidden; overscroll-be
 .catalog {padding: calc(var(--edge) + 6rem) var(--gutter) 5rem}
 .catalog-head,.filters,.tile-foot,.status {display: flex; align-items: center; justify-content: space-between}
 .catalog-head {border-bottom: 1px solid var(--ink); padding-bottom: .75rem; gap: 1rem}
-.catalog-head .locale {margin-right: -.5rem}
 .search {display: flex; align-items: center; gap: .75rem; flex: 1; min-width: 0; font-size: 1.36rem}
 .search input {min-width: 0; width: 100%; border-radius: 0; line-height: 1.55}
 .search input::placeholder {color: #76726c; opacity: 1}
@@ -140,21 +220,19 @@ body:has(dialog[open]), body:has(.gallery-mode) {overflow: hidden; overscroll-be
 @keyframes appear {from {transform: translateY(11px); opacity: 0}}
 .sheet-inner {position: relative}
 .dismiss {position: absolute; right: 14px; top: 14px; width: 42px; height: 42px; background: var(--paper); z-index: 1; display: grid; place-items: center}
-.detail-image {display: block; background: #1d1c1b}
-.detail-image img {display: block; width: 100%; max-height: 47dvh; object-fit: contain}
 .sheet-copy {padding: clamp(22px, 2.4vw, 40px); font-size: clamp(14px, .91rem, 18px); overflow-wrap: anywhere}
 .sheet-copy h2 {font-size: 1.75em; letter-spacing: -.055em; line-height: 1.22; margin: .45em 0 .35em; font-weight: 400}
-.meta,.byline,.status {font-size: .85em; color: var(--muted)}
-.byline a {color: var(--ink)}
+.meta,.status {font-size: .85em; color: var(--muted)}
 .sheet-copy p {line-height: 1.75; margin-top: .75em}
-.sheet-copy .byline {margin-top: 0}
 .detail-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.6em}
 .detail-actions svg {font-size: 1.1em}
 .status {margin-top: 1.6em; border-top: 1px solid var(--line); padding-top: 1em; flex-wrap: wrap; gap: 1em}
 @media(hover:hover) {
-  .transport:hover,.locale:hover,.dismiss:hover {background: var(--ink); color: white}
+  .playback:hover,.dismiss:hover {background: var(--ink); color: white}
+  .utilities > :hover, .masthead nav button:not([aria-current]):hover, .speeds button:hover {color:var(--accent)}
+  .wordmark:hover {opacity:.78}
   .tile:hover .tile-label,.tile-foot a:hover,.detail-actions a:not(.primary):hover,
-  .filters button:hover,.status button:hover,.byline a:hover {color: #b43820}
+  .filters button:hover,.status button:hover {color: var(--accent)}
   .primary:hover {background: var(--ink)}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
@@ -166,25 +244,12 @@ body:has(dialog[open]), body:has(.gallery-mode) {overflow: hidden; overscroll-be
 @media(max-width:760px) {
   :root {--gutter: 18px; --edge: 26px}
   .grid {grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.1rem 1rem}
-  .masthead nav {font-size: 13px; margin-right: -.52em; gap: .24em}
-  .masthead nav > * {padding: .53em .52em}
-  .wordmark {font-size: 2.14rem}
-  .catalog {padding-top: 104px}
-  .readout {right: var(--gutter); font-size: 11px}
+  .catalog {padding-top: calc(var(--bar) + 1.7rem)}
   .filters nav {gap: 1em}
-  .hint {display: none}
   .search {font-size: 1.15rem}
-  .stage {inset: 9% 0 10%}
 }
 @media(max-width:520px) {
   :root {--gutter: 16px; --edge: max(22px,env(safe-area-inset-top))}
-  .masthead nav {font-size: clamp(10px,2.88vw,13px); gap: .15em}
-  .masthead nav > * {padding: .65em .47em}
-  .wordmark {font-size: clamp(24px,7vw,34px)}
-  .flight-tools,.readout {bottom: max(21px,env(safe-area-inset-bottom))}
-  .flight-tools {gap: 0}
-  .flight-tools button {min-width: 36px; min-height: 38px}
-  .readout {font-size: clamp(9px,2.81vw,12px)}
   .filters {font-size: .81rem; padding-bottom: 1.65rem}
   .grid {gap: 1.9rem .75rem}
   .tile-label {font-size: .875rem; margin-top: .6rem; gap: .4rem}

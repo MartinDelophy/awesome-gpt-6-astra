@@ -4,9 +4,11 @@
 
 ## 浏览作品
 
-- 首页可以用滚轮、拖动或方向键穿梭。悬停可查看编号和标题，点开作品可查看作者、介绍和试玩链接。点击左上角 Astra 回到开场。
-- 左下角可暂停漫游或切换语言。开启系统的“减少动态效果”后，首页默认暂停。
-- 打开 [`/catalog`](https://martindelophy.github.io/awesome-gpt-6-astra/?view=catalog) 或按 `⌘ K` / `Ctrl K` 搜索。目录支持分类、排序和带查询参数的分享链接。
+- 首次访问默认显示英文。点击页头右侧的“中文”或“EN”切换并记住语言。也可以直接打开[中文版](https://martindelophy.github.io/awesome-gpt-6-astra/?lang=zh)或[英文版](https://martindelophy.github.io/awesome-gpt-6-astra/?lang=en)。
+- 拖动、滚动或用方向键在弧形画廊中移动，悬停可查看标题。点击顶部居中的 GPT-6 Astra 回到开场。
+- 拖动底部刻度尺快速跳转。左下角可暂停漫游，或在 1×、1.5×、2×、3× 四档中选择速度，默认 2×。浏览器会记住选择。开启系统的“减少动态效果”后，首页默认暂停。
+- 点击封面打开作品。点击两侧预览或按左右方向键翻页，点击主图或“资料”查看原图、介绍与项目链接。按 Esc 关闭。
+- 打开 [Catalog](https://martindelophy.github.io/awesome-gpt-6-astra/?view=catalog) 或按 `⌘ K` / `Ctrl K` 搜索。目录支持分类、排序和带查询参数的分享链接。详情页会沿当前结果的顺序翻页。
 - [画廊布局](src/flight.js) 只指定部分封面的开场位置，作品增删仍由 README 决定。新收录的作品会自动加入画廊和目录。
 
 ## 官网如何更新
