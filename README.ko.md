@@ -472,7 +472,7 @@
 
 - **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — 그림 가장자리까지 걸어가면 다음 그림으로 넘어갑니다. 등불을 들고 고흐의 마을을 걷고, 모네의 수련 사이로 노를 젓고, 흰 학을 타고 산을 넘으며 명화 13점을 여행해 보세요.
   - 제작자: [summerness](https://github.com/summerness)
-  - 플랫폼: WebGL 2를 지원하는 브라우저에서 무료로 즐길 수 있습니다. PC에서는 로그인이나 설치 없이 WASD 키로 이동할 수 있음을 확인했습니다. 제작자는 모바일 터치 조작도 지원한다고 밝혔으나 모바일에서는 테스트하지 않았습니다.
+  - 플랫폼: 제작자에 따르면 WebGL 2를 지원하는 브라우저에서 무료로 플레이할 수 있으며 모바일 터치 조작도 지원합니다. PC에서는 로그인이나 설치 없이 WASD 키로 이동할 수 있음을 확인했습니다. 모바일에서는 테스트하지 않았습니다.
   - GPT-6 Astra: [제작자 설명](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147) — 제작자는 Codex에서 Astra의 도움을 받아 Three.js로 3D 장면을 만들고, 흰 학이 날아오르고 큰 파도가 부서지는 모습과 그림 간 전환을 구현했으며, 배경 음악과 환경음을 믹싱했습니다.
   - 개발 자료: [소스 코드](https://github.com/summerness/explore_painting) · [녹음 크레딧](https://github.com/summerness/explore_painting/blob/main/assets/music-license.txt) · [플레이 확인 기록 및 스크린샷 출처(영어)](assets/screenshots/starry-night-stroll/SOURCE.md)
   - 미리보기: ![《별이 빛나는 밤》 속 마을로 이어지는 오솔길을 등불을 들고 걷는 여행자.](assets/screenshots/starry-night-stroll/gameplay.jpg)

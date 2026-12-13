@@ -4,9 +4,9 @@
 
 ## Play check — 2026-12-13 (Asia/Shanghai)
 
-The public link opened directly in a desktop browser without sign-in, payment, installation or local setup. We entered the village in *The Starry Night*, used W to walk, opened the gallery from the painting title and counted 13 paintings. Choosing *A Thousand Li of Rivers and Mountains* (《千里江山图》) switched to a white crane above a bridge, with flight and altitude controls.
+The public link opened directly in a desktop browser without sign-in, payment, installation or local setup. In *The Starry Night* we checked all four WASD keys individually. W moved the traveler toward the village, A turned the traveler left into the grass, S brought the traveler back toward the camera and D returned the traveler to the path on the right. We opened the gallery from the painting title and counted 13 paintings. Choosing *A Thousand Li of Rivers and Mountains* (《千里江山图》) switched to a white crane above a bridge, with flight and altitude controls.
 
-The [project README](https://github.com/summerness/explore_painting) describes WebGL 2 support, touch controls and automatic tours. We checked the two desktop scenes above. Mobile play and the complete route through all 13 paintings were outside this check.
+The creator’s [project README](https://github.com/summerness/explore_painting) lists WebGL 2 as a browser requirement and describes touch controls and automatic tours. We checked the two desktop scenes above. Mobile play and the complete route through all 13 paintings were outside this check.
 
 ## Development and credits
 
