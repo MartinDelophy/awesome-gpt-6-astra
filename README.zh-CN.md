@@ -4,7 +4,7 @@
 
 # Awesome GPT-6 Astra
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 185](https://img.shields.io/badge/Cases-185-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 186](https://img.shields.io/badge/Cases-186-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
 
 **收集用 GPT-6 Astra 制作的有趣游戏。**
 
@@ -20,7 +20,7 @@
 
 ## 从这里开始
 
-目前收录 **185 个游戏与互动作品**：三国领土策略、木锁拆解与华容道、半流体水果合成、程序化城市建造 2048、单键飞行、魔毯战斗、五关弹幕射击、海岛电网塔防、荒野生存、水下捕鱼、寿司店经营与海岛种植、海湾卡丁车竞速、鹈鹕海岸骑行、桌面玩具的 3D 改编、3D 家居装修、18 景三维探索画馆，以及轨道花园。点击作品名称即可直接进入在线游戏。
+目前收录 **186 个游戏与互动作品**：三国领土策略、木锁拆解与华容道、半流体水果合成、程序化城市建造 2048、单键飞行、魔毯战斗、五关弹幕射击、海岛电网塔防、荒野生存、水下捕鱼、寿司店经营与海岛种植、海湾卡丁车竞速、鹈鹕海岸骑行、桌面玩具的 3D 改编、3D 家居装修、18 景三维探索画馆，以及轨道花园。点击作品名称即可直接进入在线游戏。
 
 目录更新：**2026-12-13**。模型使用信息依据作者或投稿者的说明，未确认内容在具体条目中标注。此日期表示目录维护时间，不代表当天重新试玩了所有游戏。
 
@@ -457,6 +457,13 @@
   - 开发资料：[源码与运行说明](https://github.com/Ryan-fm/clockout-unseen) · [需求提示词摘录](https://github.com/Ryan-fm/clockout-unseen/blob/main/docs/DEVELOPMENT.md) · 技术：React、Vite、Canvas 2D、Web Audio。
   - 源码更新：[V2 更新说明](https://github.com/Ryan-fm/clockout-unseen/blob/main/docs/V2%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md) — 三张独立的 3000 × 2000 地图、随机导航巡逻、普通 / 变态 / 地狱模式、跟随镜头与小地图；地狱模式每关两层，每层六名巡查。V2 当前仅更新源码，尚待部署；名称链接和下方截图仍对应线上 V1。
   - 预览：![2026-09-22 截取的三关正式版：玩家躲在办公桌后，主管黄色巡逻视野、文件夹拾取点与电梯出口清晰可见。](https://raw.githubusercontent.com/Ryan-fm/clockout-unseen/main/docs/gameplay.jpg)
+
+- **[币圈大亨：孙割传奇](https://sunge.win/)** — 在这款币圈讽刺游戏里，赶在 60 秒倒计时结束前尽量多收割成熟的韭菜，或在生涯模式中逐关解锁新地图。
+  - 作者：[sunge.win](https://sunge.win/)
+  - 平台：浏览器，无需登录或安装。
+  - GPT-6 Astra：[Issue #154](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/154) — 据作者介绍，GPT-6 Astra 全程参与制作。
+  - 开发资料：[截图来源](assets/screenshots/sunge/SOURCE.md)
+  - 预览：![孙割传奇的收割关卡与游戏界面](assets/screenshots/sunge/gameplay.jpg)
 
 ### 解谜与益智
 
