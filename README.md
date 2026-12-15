@@ -4,7 +4,7 @@
 
 # Awesome GPT-6 Astra
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 185](https://img.shields.io/badge/Cases-185-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 186](https://img.shields.io/badge/Cases-186-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
 
 **A collection of interesting games made with GPT-6 Astra.**
 
@@ -20,7 +20,7 @@ Playful ideas, games you can try, and development stories that inspire the next 
 
 ## Start here
 
-Explore **185 games and interactive projects**: Three Kingdoms territory strategy, wooden interlocking and sliding puzzles, soft-body fruit merging, procedural city-building 2048, one-tap flight, magic-carpet combat, a five-stage bullet-hell shooter, island power-grid tower defense, wilderness survival, underwater fishing, sushi-restaurant management and island farming, Bay Circuit kart racing, coastal cycling with a pelican, tabletop toys turned into 3D games, 3D home decoration, an eighteen-scene 3D art gallery, and Orbital Garden. Click a title to play directly in your browser.
+Explore **186 games and interactive projects**: Three Kingdoms territory strategy, wooden interlocking and sliding puzzles, soft-body fruit merging, procedural city-building 2048, one-tap flight, magic-carpet combat, a five-stage bullet-hell shooter, island power-grid tower defense, wilderness survival, underwater fishing, sushi-restaurant management and island farming, Bay Circuit kart racing, coastal cycling with a pelican, tabletop toys turned into 3D games, 3D home decoration, an eighteen-scene 3D art gallery, and Orbital Garden. Click a title to play directly in your browser.
 
 Catalog updated: **2026-12-13**. Model attribution is based on creator or submitter statements; unconfirmed details are marked in individual entries. This date records catalog maintenance, not a new play-test of every game.
 
@@ -457,6 +457,13 @@ Shooters, fighters, survival games, rhythm games, and anything that invites one 
   - Resources: [Source and setup](https://github.com/Ryan-fm/clockout-unseen) · [Selected prompts](https://github.com/Ryan-fm/clockout-unseen/blob/main/docs/DEVELOPMENT.md) · Built with: React, Vite, Canvas 2D and Web Audio.
   - Source update: [V2 notes](https://github.com/Ryan-fm/clockout-unseen/blob/main/docs/V2%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md) — Three distinct 3000 × 2000 maps, randomized patrol navigation, Normal / Extreme / Hell modes, a following camera and minimap; Hell uses two floors per stage with six patrol staff per floor. V2 is available in source only; the linked Toy demo and preview below remain V1 pending deployment.
   - Preview: ![Published three-level version, captured 2026-09-22: the player behind office desks, yellow patrol sight cones, a folder pickup and the elevator exit.](https://raw.githubusercontent.com/Ryan-fm/clockout-unseen/main/docs/gameplay.jpg)
+
+- **[Crypto Tycoon: The Legend of Sun Ge](https://sunge.win/)** — Race to harvest ripe leeks in 60 seconds or unlock new maps through career stages in this crypto satire.
+  - Creator: [sunge.win](https://sunge.win/)
+  - Platform: Browser, no login or installation required.
+  - GPT-6 Astra: [Issue #154](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/154) — The creator reports using GPT-6 Astra throughout production.
+  - Resources: [Screenshot source](assets/screenshots/sunge/SOURCE.md)
+  - Preview: ![Harvesting stage and game controls in The Legend of Sun Ge](assets/screenshots/sunge/gameplay.jpg)
 
 ### Puzzles & brain games
 
