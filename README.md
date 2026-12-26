@@ -20,11 +20,11 @@ Playful ideas, games you can try, and development stories that inspire the next 
 
 ## Start here
 
-Explore **187 games and interactive projects**: Three Kingdoms territory strategy, wooden interlocking and sliding puzzles, soft-body fruit merging, procedural city-building 2048, one-tap flight, magic-carpet combat, a five-stage bullet-hell shooter, island power-grid tower defense, wilderness survival, underwater fishing, sushi-restaurant management and island farming, Bay Circuit kart racing, coastal cycling with a pelican, tabletop toys turned into 3D games, 3D home decoration, an eighteen-scene 3D art gallery, and Orbital Garden. Click a title to play directly in your browser.
+Explore **190 games and interactive projects**: Three Kingdoms territory strategy, wooden interlocking and sliding puzzles, soft-body fruit merging, procedural city-building 2048, one-tap flight, magic-carpet combat, a five-stage bullet-hell shooter, island power-grid tower defense, wilderness survival, underwater fishing, sushi-restaurant management and island farming, Bay Circuit kart racing, coastal cycling with a pelican, tabletop toys turned into 3D games, 3D home decoration, an eighteen-scene 3D art gallery, and Orbital Garden. Click a title to play directly in your browser.
 
-Catalog updated: **2026-12-21**. Model attribution is based on creator or submitter statements; unconfirmed details are marked in individual entries. This date records catalog maintenance, not a new play-test of every game.
+Catalog updated: **2026-12-26**. Model attribution is based on creator or submitter statements; unconfirmed details are marked in individual entries. This date records catalog maintenance, not a new play-test of every game.
 
-Latest addition: [CachiPOW!](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/156). Previous addition: [星夜漫步 / Starry Night Stroll](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147). Previous addition: [雪球大作战 / Snowball Arena](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/143). Previous addition: [借影 / Borrowed Shadow](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/141). Previous addition: [雨切 · AMAGIRI](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/137). Previous addition: [Potato League](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/135). Previous addition: [MoxRiding](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/129). Previous addition: [入画 · WITHIN, an 18-scene 3D exploration gallery](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/126). Previous additions: [October 6: 8 playable games from X](docs/x-games-2026-10-06.md). Previous discoveries: [September 21: 10 more directly playable browser games](docs/browser-games-2026-09-21.md). Previous batch: [September 20: 10 more directly playable browser games](docs/browser-games-2026-09-20.md). Earlier batch: [10 more browser games discovered across the web](docs/browser-games-2026-09-18.md), with gameplay screenshots, creator sources and access checks. [September 17's 10 additions](docs/browser-games-2026-09-17.md). [September 16's 10 additions](docs/browser-games-2026-09-16.md). [September 15's 10 additions](docs/browser-games-2026-09-15.md). [September 12's 10 additions](docs/browser-games-2026-09-12.md). Previous additions: [Barrelbound: The Lost Cargo](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/73) and [Tidehook](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/74), with entries in all 12 README languages. [September 11's 10 additions](docs/browser-games-2026-09-11.md) · [September 10's 10 additions](docs/direct-play-x-games-2026-09-10.md) · [Earlier 16 additions](docs/x-high-traffic-games-2026-09-09.md).
+Latest additions: [Play Badminton Online](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/159) · [Wonderlings](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/158) · [Today at school](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/146). Previous addition: [CachiPOW!](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/156). Previous addition: [星夜漫步 / Starry Night Stroll](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/147). Previous addition: [雪球大作战 / Snowball Arena](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/143). Previous addition: [借影 / Borrowed Shadow](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/141). Previous addition: [雨切 · AMAGIRI](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/137). Previous addition: [Potato League](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/135). Previous addition: [MoxRiding](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/129). Previous addition: [入画 · WITHIN, an 18-scene 3D exploration gallery](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/126). Previous additions: [October 6: 8 playable games from X](docs/x-games-2026-10-06.md). Previous discoveries: [September 21: 10 more directly playable browser games](docs/browser-games-2026-09-21.md). Previous batch: [September 20: 10 more directly playable browser games](docs/browser-games-2026-09-20.md). Earlier batch: [10 more browser games discovered across the web](docs/browser-games-2026-09-18.md), with gameplay screenshots, creator sources and access checks. [September 17's 10 additions](docs/browser-games-2026-09-17.md). [September 16's 10 additions](docs/browser-games-2026-09-16.md). [September 15's 10 additions](docs/browser-games-2026-09-15.md). [September 12's 10 additions](docs/browser-games-2026-09-12.md). Previous additions: [Barrelbound: The Lost Cargo](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/73) and [Tidehook](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/74), with entries in all 12 README languages. [September 11's 10 additions](docs/browser-games-2026-09-11.md) · [September 10's 10 additions](docs/direct-play-x-games-2026-09-10.md) · [Earlier 16 additions](docs/x-high-traffic-games-2026-09-09.md).
 
 - **Looking for something to play?** Browse the genres below.
 - **Built a game?** [Submit your project](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/new?template=submit-game.yml) with a direct browser game link, a gameplay screenshot, and a description of how you used GPT-6 Astra.
@@ -44,6 +44,20 @@ This is a community-maintained list with no affiliation to OpenAI. Inclusion is 
 ### Action & arcade
 
 Shooters, fighters, survival games, rhythm games, and anything that invites one more round.
+
+- **[Today at school](https://moxazza.itch.io/today-school)** — Content warning — school shooting. In this retro first-person shooter, the soundtrack changes as you turn, helping you find open corridors and the exit.
+  - Creator: [Moxazza](https://moxazza.itch.io/)
+  - Platform: Desktop browser on itch.io, no login required.
+  - GPT-6 Astra: [Issue #146](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/146) — The submitter describes developing the audio navigation concept with Astra and spending most of the tuning time on difficulty.
+  - Resources: [Screenshot source](assets/screenshots/today-at-school/SOURCE.md)
+  - Preview: ![Pixel-art corridor with a minimap and audio indicators](assets/screenshots/today-at-school/gameplay.png)
+
+- **[Play Badminton Online](https://www.playbadminton.online/)** — Draw your AI opponent to the net with a drop shot, then send a clear deep into the backcourt. Practice in training or play a singles tournament.
+  - Creator: [dkuang1980](https://github.com/dkuang1980)
+  - Platform: Free on desktop and mobile browsers with WebGL. Keyboard or touch, no login.
+  - GPT-6 Astra: [Issue #159](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/159) — The creator says Astra wrote most of the Three.js game code.
+  - Resources: [Screenshot source](assets/screenshots/play-badminton-online/SOURCE.md)
+  - Preview: ![Two players facing off on a 3D badminton court](assets/screenshots/play-badminton-online/gameplay.jpg)
 
 - **[Mosswing](https://mosswing-quiet-flight.jack-514.chatgpt.site/)** — A 3D tap-to-flap game about flying through gaps and building your score.
   - Creator: [Ayi1337](https://github.com/Ayi1337)
@@ -802,6 +816,13 @@ Tower defense, strategic card games, management games, building, and simulation 
 ### RPGs & adventures
 
 Role-playing, exploration, narrative adventures, and interactive stories.
+
+- **[Wonderlings](https://koudaiclick.com/?from=astra_games)** — Raise a dragon egg along five evolution paths. Keep its earlier forms on the team and choose who fights up front and who supplies energy.
+  - Creator: [卷死得了工作室](https://koudaiclick.com/)
+  - Platform: Free guest play on mobile and desktop browsers. Beta progress will be reset at launch.
+  - GPT-6 Astra: [Issue #158](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/158) — The developers used GPT-6.3 Astra in Codex to tune portrait loading and investigate screen jitter during party selection.
+  - Resources: [Screenshot source](assets/screenshots/wonderlings/SOURCE.md)
+  - Preview: ![Choosing a party member in the forest](assets/screenshots/wonderlings/gameplay.webp)
 
 - **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Step over the edge of a painting to enter the next. Carry a lantern through Van Gogh’s village, row among Monet’s water lilies and ride a white crane over the mountains on a journey through 13 paintings.
   - Creator: [summerness](https://github.com/summerness)
