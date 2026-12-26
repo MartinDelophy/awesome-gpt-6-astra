@@ -45,20 +45,6 @@
 
 射击、格斗、生存、节奏，以及追求“再来一局”的作品。
 
-- **[Today at school](https://moxazza.itch.io/today-school)** — 内容提示：涉及校园枪击。这款复古第一人称射击游戏用声音指路，转身时听音色的变化，就能辨别通道和出口的方向。
-  - 作者：[Moxazza](https://moxazza.itch.io/)
-  - 平台：电脑浏览器在 itch.io 上直接游玩，无需登录。
-  - GPT-6 Astra：[Issue #146](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/146) — 据投稿者介绍，使用 Astra 探索了声音导航玩法，后续主要调整了游戏难度。
-  - 开发资料：[截图来源](assets/screenshots/today-at-school/SOURCE.md)
-  - 预览：![像素风走廊、右上角的小地图和下方的声音指示器](assets/screenshots/today-at-school/gameplay.png)
-
-- **[Play Badminton Online](https://www.playbadminton.online/)** — 用吊球把对手引到网前，再拉高远球打向后场。可以在训练模式里练球，也能和电脑打单打锦标赛。
-  - 作者：[dkuang1980](https://github.com/dkuang1980)
-  - 平台：支持 WebGL 的电脑和手机浏览器，键盘或触屏操作，免费免登录。
-  - GPT-6 Astra：[Issue #159](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/159) — 作者表示，Astra 编写了这款 Three.js 游戏的大部分代码。
-  - 开发资料：[截图来源](assets/screenshots/play-badminton-online/SOURCE.md)
-  - 预览：![两名球员在三维羽毛球场上单打](assets/screenshots/play-badminton-online/gameplay.jpg)
-
 - **[Mosswing](https://mosswing-quiet-flight.jack-514.chatgpt.site/)** — 3D 单键飞行，控制小翼穿越障碍间隙得分。
   - 作者：[Ayi1337](https://github.com/Ayi1337)
   - 平台：浏览器，面向移动端设计。
@@ -486,6 +472,20 @@
   - 开发资料：[截图来源](assets/screenshots/cachipow/SOURCE.md)
   - 预览：![Kai 与 Jotaperadical 对战时的出拳选项和角色技能](assets/screenshots/cachipow/gameplay.png)
 
+- **[Play Badminton Online](https://www.playbadminton.online/)** — 用吊球把对手引到网前，再拉高远球打向后场。可以在训练模式里练球，也能和电脑打单打锦标赛。
+  - 作者：[dkuang1980](https://github.com/dkuang1980)
+  - 平台：支持 WebGL 的电脑和手机浏览器，键盘或触屏操作，免费免登录。
+  - GPT-6 Astra：[Issue #159](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/159) — 作者表示，Astra 编写了这款 Three.js 游戏的大部分代码。
+  - 开发资料：[截图来源](assets/screenshots/play-badminton-online/SOURCE.md)
+  - 预览：![两名球员在三维羽毛球场上单打](assets/screenshots/play-badminton-online/gameplay.jpg)
+
+- **[Today at school](https://moxazza.itch.io/today-school)** — 内容提示：涉及校园枪击。这款复古第一人称射击游戏用声音指路，转身时听音色的变化，就能辨别通道和出口的方向。
+  - 作者：[Moxazza](https://moxazza.itch.io/)
+  - 平台：电脑浏览器在 itch.io 上直接游玩，无需登录。
+  - GPT-6 Astra：[Issue #146](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/146) — 据投稿者介绍，使用 Astra 探索了声音导航玩法，后续主要调整了游戏难度。
+  - 开发资料：[截图来源](assets/screenshots/today-at-school/SOURCE.md)
+  - 预览：![像素风走廊、右上角的小地图和下方的声音指示器](assets/screenshots/today-at-school/gameplay.png)
+
 ### 解谜与益智
 
 逻辑谜题、物理解谜、文字游戏与巧妙的小机关。
@@ -817,13 +817,6 @@
 
 角色扮演、探索、叙事冒险与互动故事。
 
-- **[精灵奇想物语（Wonderlings）](https://koudaiclick.com/?from=astra_games)** — 一颗元龙蛋可以走完五条进化路线。把原形和进化形一起编入队伍，试试谁打头阵、谁在后排供能。
-  - 作者：[卷死得了工作室](https://koudaiclick.com/)
-  - 平台：手机和电脑浏览器均可点「直接试玩」。免费删档内测，正式开放后需重新开始。
-  - GPT-6 Astra：[Issue #158](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/158) — 开发团队使用 Codex 中的 GPT-6.3 Astra 优化候选列表和头像的加载时机，并排查编队时的画面抖动。
-  - 开发资料：[截图来源](assets/screenshots/wonderlings/SOURCE.md)
-  - 预览：![在森林里为出战精灵挑选队友](assets/screenshots/wonderlings/gameplay.webp)
-
 - **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — 从《星月夜》的村庄提灯出发，走到画边就能进入下一幅。一路穿行于 13 幅名画，在莫奈的《睡莲》间泛舟，乘白鹤飞越《千里江山图》。
   - 作者：[summerness](https://github.com/summerness)
   - 平台：支持 WebGL 2 的浏览器，免费。桌面端实测可用 WASD 行走，无需登录或安装。据作者介绍，手机端支持触屏操作，本次未实测。
@@ -964,6 +957,13 @@
   - 平台：浏览器；键鼠操作，免费免登录。可使用示例预算，无需输入个人信息。
   - GPT-6 Astra：[作者说明](https://x.com/laraavci_/status/2100908545919123708) — 作者说明使用 Astra 制作覆盖十二座欧洲城市的游戏。 [核验记录](assets/screenshots/europe-the-game/SOURCE.md)。
   - 预览：![Europe, the Game 实机画面](assets/screenshots/europe-the-game/gameplay.jpg)
+
+- **[精灵奇想物语（Wonderlings）](https://koudaiclick.com/?from=astra_games)** — 一颗元龙蛋可以走完五条进化路线。把原形和进化形一起编入队伍，试试谁打头阵、谁在后排供能。
+  - 作者：[卷死得了工作室](https://koudaiclick.com/)
+  - 平台：手机和电脑浏览器均可点「直接试玩」。免费删档内测，正式开放后需重新开始。
+  - GPT-6 Astra：[Issue #158](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/158) — 开发团队使用 Codex 中的 GPT-6.3 Astra 优化候选列表和头像的加载时机，并排查编队时的画面抖动。
+  - 开发资料：[截图来源](assets/screenshots/wonderlings/SOURCE.md)
+  - 预览：![在森林里为出战精灵挑选队友](assets/screenshots/wonderlings/gameplay.webp)
 
 ### 平台跳跃与竞速
 
