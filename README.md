@@ -45,20 +45,6 @@ This is a community-maintained list with no affiliation to OpenAI. Inclusion is 
 
 Shooters, fighters, survival games, rhythm games, and anything that invites one more round.
 
-- **[Today at school](https://moxazza.itch.io/today-school)** — Content warning — school shooting. In this retro first-person shooter, the soundtrack changes as you turn, helping you find open corridors and the exit.
-  - Creator: [Moxazza](https://moxazza.itch.io/)
-  - Platform: Desktop browser on itch.io, no login required.
-  - GPT-6 Astra: [Issue #146](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/146) — The submitter describes developing the audio navigation concept with Astra and spending most of the tuning time on difficulty.
-  - Resources: [Screenshot source](assets/screenshots/today-at-school/SOURCE.md)
-  - Preview: ![Pixel-art corridor with a minimap and audio indicators](assets/screenshots/today-at-school/gameplay.png)
-
-- **[Play Badminton Online](https://www.playbadminton.online/)** — Draw your AI opponent to the net with a drop shot, then send a clear deep into the backcourt. Practice in training or play a singles tournament.
-  - Creator: [dkuang1980](https://github.com/dkuang1980)
-  - Platform: Free on desktop and mobile browsers with WebGL. Keyboard or touch, no login.
-  - GPT-6 Astra: [Issue #159](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/159) — The creator says Astra wrote most of the Three.js game code.
-  - Resources: [Screenshot source](assets/screenshots/play-badminton-online/SOURCE.md)
-  - Preview: ![Two players facing off on a 3D badminton court](assets/screenshots/play-badminton-online/gameplay.jpg)
-
 - **[Mosswing](https://mosswing-quiet-flight.jack-514.chatgpt.site/)** — A 3D tap-to-flap game about flying through gaps and building your score.
   - Creator: [Ayi1337](https://github.com/Ayi1337)
   - Platform: Browser, designed for mobile.
@@ -486,6 +472,20 @@ Shooters, fighters, survival games, rhythm games, and anything that invites one 
   - Resources: [Screenshot source](assets/screenshots/cachipow/SOURCE.md)
   - Preview: ![Kai and Jotaperadical face off with hand choices and fighter abilities visible](assets/screenshots/cachipow/gameplay.png)
 
+- **[Play Badminton Online](https://www.playbadminton.online/)** — Draw your AI opponent to the net with a drop shot, then send a clear deep into the backcourt. Practice in training or play a singles tournament.
+  - Creator: [dkuang1980](https://github.com/dkuang1980)
+  - Platform: Free on desktop and mobile browsers with WebGL. Keyboard or touch, no login.
+  - GPT-6 Astra: [Issue #159](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/159) — The creator says Astra wrote most of the Three.js game code.
+  - Resources: [Screenshot source](assets/screenshots/play-badminton-online/SOURCE.md)
+  - Preview: ![Two players facing off on a 3D badminton court](assets/screenshots/play-badminton-online/gameplay.jpg)
+
+- **[Today at school](https://moxazza.itch.io/today-school)** — Content warning — school shooting. In this retro first-person shooter, the soundtrack changes as you turn, helping you find open corridors and the exit.
+  - Creator: [Moxazza](https://moxazza.itch.io/)
+  - Platform: Desktop browser on itch.io, no login required.
+  - GPT-6 Astra: [Issue #146](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/146) — The submitter describes developing the audio navigation concept with Astra and spending most of the tuning time on difficulty.
+  - Resources: [Screenshot source](assets/screenshots/today-at-school/SOURCE.md)
+  - Preview: ![Pixel-art corridor with a minimap and audio indicators](assets/screenshots/today-at-school/gameplay.png)
+
 ### Puzzles & brain games
 
 Logic puzzles, physics challenges, word games, and clever little mechanisms.
@@ -817,13 +817,6 @@ Tower defense, strategic card games, management games, building, and simulation 
 
 Role-playing, exploration, narrative adventures, and interactive stories.
 
-- **[Wonderlings](https://koudaiclick.com/?from=astra_games)** — Raise a dragon egg along five evolution paths. Keep its earlier forms on the team and choose who fights up front and who supplies energy.
-  - Creator: [卷死得了工作室](https://koudaiclick.com/)
-  - Platform: Free guest play on mobile and desktop browsers. Beta progress will be reset at launch.
-  - GPT-6 Astra: [Issue #158](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/158) — The developers used GPT-6.3 Astra in Codex to tune portrait loading and investigate screen jitter during party selection.
-  - Resources: [Screenshot source](assets/screenshots/wonderlings/SOURCE.md)
-  - Preview: ![Choosing a party member in the forest](assets/screenshots/wonderlings/gameplay.webp)
-
 - **[星夜漫步 / Starry Night Stroll](https://painting.deepmatrix.cn/)** — Step over the edge of a painting to enter the next. Carry a lantern through Van Gogh’s village, row among Monet’s water lilies and ride a white crane over the mountains on a journey through 13 paintings.
   - Creator: [summerness](https://github.com/summerness)
   - Platform: Free in browsers with WebGL 2. Desktop play with WASD worked without sign-in or installation. The creator reports mobile touch support, which we did not test.
@@ -964,6 +957,13 @@ Role-playing, exploration, narrative adventures, and interactive stories.
   - Platform: Browser; keyboard and mouse, free without login. Sample budget can be used without entering personal information.
   - GPT-6 Astra: [Creator statement](https://x.com/laraavci_/status/2100908545919123708) — The creator credits Astra for the game spanning twelve European cities. [Verification notes](assets/screenshots/europe-the-game/SOURCE.md).
   - Preview: ![London neighborhood scene with pedestrians, game budget and daily energy.](assets/screenshots/europe-the-game/gameplay.jpg)
+
+- **[Wonderlings](https://koudaiclick.com/?from=astra_games)** — Raise a dragon egg along five evolution paths. Keep its earlier forms on the team and choose who fights up front and who supplies energy.
+  - Creator: [卷死得了工作室](https://koudaiclick.com/)
+  - Platform: Free guest play on mobile and desktop browsers. Beta progress will be reset at launch.
+  - GPT-6 Astra: [Issue #158](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/158) — The developers used GPT-6.3 Astra in Codex to tune portrait loading and investigate screen jitter during party selection.
+  - Resources: [Screenshot source](assets/screenshots/wonderlings/SOURCE.md)
+  - Preview: ![Choosing a party member in the forest](assets/screenshots/wonderlings/gameplay.webp)
 
 ### Platformers & racing
 
