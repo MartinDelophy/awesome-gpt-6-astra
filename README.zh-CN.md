@@ -4,7 +4,7 @@
 
 # Awesome GPT-6 Astra
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 186](https://img.shields.io/badge/Cases-186-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 191](https://img.shields.io/badge/Cases-191-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
 
 **收集用 GPT-6 Astra 制作的有趣游戏。**
 
@@ -20,7 +20,7 @@
 
 ## 从这里开始
 
-目前收录 **190 个游戏与互动作品**：三国领土策略、木锁拆解与华容道、半流体水果合成、程序化城市建造 2048、单键飞行、魔毯战斗、五关弹幕射击、海岛电网塔防、荒野生存、水下捕鱼、寿司店经营与海岛种植、海湾卡丁车竞速、鹈鹕海岸骑行、桌面玩具的 3D 改编、3D 家居装修、18 景三维探索画馆，以及轨道花园。点击作品名称即可直接进入在线游戏。
+目前收录 **191 个游戏与互动作品**：三国领土策略、木锁拆解与华容道、半流体水果合成、程序化城市建造 2048、单键飞行、魔毯战斗、五关弹幕射击、海岛电网塔防、荒野生存、水下捕鱼、寿司店经营与海岛种植、海湾卡丁车竞速、鹈鹕海岸骑行、桌面玩具的 3D 改编、3D 家居装修、18 景三维探索画馆，以及轨道花园。点击作品名称即可直接进入在线游戏。
 
 目录更新：**2026-12-26**。模型使用信息依据作者或投稿者的说明，未确认内容在具体条目中标注。此日期表示目录维护时间，不代表当天重新试玩了所有游戏。
 
@@ -1195,6 +1195,12 @@
 ### 实验玩法与多人游戏
 
 难以归类的新玩法、联机对战与合作体验。
+
+- **[双人点灯赛 / Lantern Race](https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=duo)** — 两人在相同的冰面地图上滑行，碰到雪堆或岸边才会停下。点亮全部灯笼后先停下者获胜，同帧停下算平局。45 秒到时仍未分胜负，就比亮灯数。
+  - 作者：[lihaopeng94-pixel](https://github.com/lihaopeng94-pixel)
+  - 平台：桌面浏览器，双人同屏共用键盘（WASD 和方向键）。免费、免登录，可下载离线 HTML。活动名和队名定制另收费。
+  - GPT-6 Astra：[作者说明](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/163) — 用 Codex GPT-6.3 Astra 辅助绘制冰面和角色、设计地图、编写控制与计时逻辑，并修复同时滑停时的胜负误判。
+  - 预览：![橙队已点亮两盏灯笼，蓝队正在寻找第一盏](https://excel-serial-rows.lihaopeng94.chatgpt.site/duo-play.jpg) — 作者提供的双人同屏截图，2027-01-01。
 
 - **[雪球大作战 / Snowball Arena](https://snowball-arena-workbuddy.epic-tetra-9787.chatgpt.site/)** — 浮冰淘汰游戏：在会逐层崩塌的六角浮冰上驾驶雪橇，边滑行边滚大雪球，松手发射把对手撞进海里；雪球越大击退越强，转弯也越难，最后留在冰面上的玩家获胜。
   - 作者：[BPCKeeeeeepOn](https://github.com/BPCKeeeeeepOn)

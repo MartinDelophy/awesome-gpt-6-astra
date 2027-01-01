@@ -4,7 +4,7 @@
 
 # Awesome GPT-6 Astra
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 186](https://img.shields.io/badge/Cases-186-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 191](https://img.shields.io/badge/Cases-191-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
 
 **A collection of interesting games made with GPT-6 Astra.**
 
@@ -20,7 +20,7 @@ Playful ideas, games you can try, and development stories that inspire the next 
 
 ## Start here
 
-Explore **190 games and interactive projects**: Three Kingdoms territory strategy, wooden interlocking and sliding puzzles, soft-body fruit merging, procedural city-building 2048, one-tap flight, magic-carpet combat, a five-stage bullet-hell shooter, island power-grid tower defense, wilderness survival, underwater fishing, sushi-restaurant management and island farming, Bay Circuit kart racing, coastal cycling with a pelican, tabletop toys turned into 3D games, 3D home decoration, an eighteen-scene 3D art gallery, and Orbital Garden. Click a title to play directly in your browser.
+Explore **191 games and interactive projects**: Three Kingdoms territory strategy, wooden interlocking and sliding puzzles, soft-body fruit merging, procedural city-building 2048, one-tap flight, magic-carpet combat, a five-stage bullet-hell shooter, island power-grid tower defense, wilderness survival, underwater fishing, sushi-restaurant management and island farming, Bay Circuit kart racing, coastal cycling with a pelican, tabletop toys turned into 3D games, 3D home decoration, an eighteen-scene 3D art gallery, and Orbital Garden. Click a title to play directly in your browser.
 
 Catalog updated: **2026-12-26**. Model attribution is based on creator or submitter statements; unconfirmed details are marked in individual entries. This date records catalog maintenance, not a new play-test of every game.
 
@@ -1195,6 +1195,12 @@ Parkour, platform challenges, racing, and games built around movement and routes
 ### Experimental & multiplayer
 
 Unusual mechanics, online competition, and cooperative experiences.
+
+- **[双人点灯赛 / Lantern Race](https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=duo)** — Race across matching ice rinks, sliding until a snowbank or the shore stops you. Light every lantern and stop first to win. Stopping on the same frame is a draw. After 45 seconds, the higher lantern count wins.
+  - Creator: [lihaopeng94-pixel](https://github.com/lihaopeng94-pixel)
+  - Platform: Desktop browser, two players sharing one keyboard (WASD and arrow keys). Free, no login, with an offline HTML download. Custom event and team names cost extra.
+  - GPT-6 Astra: [Creator statement](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/163) — Codex GPT-6.3 Astra helped draw the ice and characters, design maps, implement controls and timing, and fix incorrect results when both players stopped on the same frame.
+  - Preview: ![Orange has lit two lanterns while Blue looks for the first](https://excel-serial-rows.lihaopeng94.chatgpt.site/duo-play.jpg) — Creator-supplied split-screen capture, 2027-01-01.
 
 - **[雪球大作战 / Snowball Arena](https://snowball-arena-workbuddy.epic-tetra-9787.chatgpt.site/)** — In this 3D elimination game, steer a sled across collapsing hexagonal ice floes, grow snowballs while moving and release them to knock rivals into the sea; larger snowballs hit harder but make turning slower.
   - Creator: [BPCKeeeeeepOn](https://github.com/BPCKeeeeeepOn)
