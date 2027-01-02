@@ -4,7 +4,7 @@
 
 # Awesome GPT-6 Astra
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 191](https://img.shields.io/badge/Cases-191-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md) [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-Community-f0b73f?style=flat-square)](https://linux.do/) [![Cases: 192](https://img.shields.io/badge/Cases-192-58a6ff?style=flat-square)](https://martindelophy.github.io/awesome-gpt-6-astra/)
 
 **收集用 GPT-6 Astra 制作的有趣游戏。**
 
@@ -20,7 +20,7 @@
 
 ## 从这里开始
 
-目前收录 **191 个游戏与互动作品**：三国领土策略、木锁拆解与华容道、半流体水果合成、程序化城市建造 2048、单键飞行、魔毯战斗、五关弹幕射击、海岛电网塔防、荒野生存、水下捕鱼、寿司店经营与海岛种植、海湾卡丁车竞速、鹈鹕海岸骑行、桌面玩具的 3D 改编、3D 家居装修、18 景三维探索画馆，以及轨道花园。点击作品名称即可直接进入在线游戏。
+目前收录 **192 个游戏与互动作品**：三国领土策略、木锁拆解与华容道、半流体水果合成、程序化城市建造 2048、单键飞行、魔毯战斗、五关弹幕射击、海岛电网塔防、荒野生存、水下捕鱼、寿司店经营与海岛种植、海湾卡丁车竞速、鹈鹕海岸骑行、桌面玩具的 3D 改编、3D 家居装修、18 景三维探索画馆，以及轨道花园。点击作品名称即可直接进入在线游戏。
 
 目录更新：**2026-12-26**。模型使用信息依据作者或投稿者的说明，未确认内容在具体条目中标注。此日期表示目录维护时间，不代表当天重新试玩了所有游戏。
 
@@ -44,6 +44,13 @@
 ### 动作与街机
 
 射击、格斗、生存、节奏，以及追求“再来一局”的作品。
+
+- **[Bugs Be Munchin](https://www.mazenzwin.com/play)** — 在昏暗的 3D 洞穴中以第一人称视角挥剑杀出虫群，挑战虫后。
+  - 作者：[Mazen Zwin](https://x.com/mazenzwin)
+  - 平台：浏览器，免登录。
+  - GPT-6 Astra：[投稿说明](https://github.com/MartinDelophy/awesome-gpt-6-astra/issues/164) — Astra 6.3 编写了大部分玩法代码，开发者负责设计和测试。
+  - 资源：[Godot 4 源码](https://github.com/Zwin-ux/bugs-be-munchin) · [作者帖文](https://x.com/MazenZwin/status/2133804440381448566)
+  - 预览：![第一人称视角下，玩家持剑探索洞穴](https://raw.githubusercontent.com/Zwin-ux/bugs-be-munchin/main/media/gameplay.gif)
 
 - **[Mosswing](https://mosswing-quiet-flight.jack-514.chatgpt.site/)** — 3D 单键飞行，控制小翼穿越障碍间隙得分。
   - 作者：[Ayi1337](https://github.com/Ayi1337)
